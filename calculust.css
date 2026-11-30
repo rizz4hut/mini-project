@@ -1,0 +1,284 @@
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    margin: 0;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.25rem;
+    color: #0284c7;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:hover {
+    background-color: #e0f2fe;
+    color: #0284c7;
+}
+
+section {
+    background-color: #ffffff;
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+h1, h2, h3 {
+    color: #0f172a;
+    margin-top: 0;
+}
+
+/* Beranda */
+#beranda {
+    text-align: center;
+    padding: 50px 20px;
+}
+
+#beranda h1 {
+    font-size: 3rem;
+    color: #0284c7;
+    margin-bottom: 10px;
+}
+
+#beranda h2 {
+    color: #64748b;
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+#beranda p {
+    max-width: 600px;
+    margin: 0 auto 25px auto;
+    color: #475569;
+}
+
+#beranda button, .planner-container button[type="submit"] {
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#beranda button:hover, .planner-container button[type="submit"]:hover {
+    background-color: #0284c7;
+}
+
+/* Study Planner */
+.planner-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 0.95rem;
+}
+
+.task-list-wrapper {
+    background-color: #f8fafc;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+}
+
+#task-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 15px;
+}
+
+#task-list li {
+    background: #ffffff;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Kalkulator Matematika */
+.calc-box {
+    max-width: 300px;
+    margin: 20px auto 0 auto;
+    background: #f8fafc;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+#calc-screen {
+    width: 100%;
+    height: 45px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1.25rem;
+    text-align: right;
+    padding: 0 10px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calc-buttons button {
+    padding: 12px;
+    font-size: 1rem;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.calc-buttons button:hover {
+    background: #e2e8f0;
+}
+
+/* Media Pembelajaran */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.media-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.media-card h3 {
+    color: #0284c7;
+    margin-bottom: 10px;
+}
+
+.media-card button {
+    background-color: #0ea5e9;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    align-self: flex-start;
+}
+
+.media-card button:hover{
+    background-color: #0284c7;
+}
+
+/* Tentang & Footer */
+#tentang p{
+    color: #475569;
+    max-width: 800px;
+}
+
+footer{
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+button{
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.15s ease;
+    cursor: pointer;
+}
+
+button:hover{
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 4px 12px rgba(2, 132, 199, 0.15);
+}
+
+button:active{
+    transform: translateY(1px) scale(0.98);
+    box-shadow: none;
+}
+
+@media (max-width: 768px){
+    .planner-container{
+        grid-template-columns: 1fr;
+    }
+    header{
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}

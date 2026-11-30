@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calcuLust - Pembelajaran Kalkulus</title>
+    <link rel="stylesheet" href="calculust.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">calcuLust</div>
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#planner">Study Planner</a></li>
+                <li><a href="#kalkulator">Kalkulator</a></li>
+                <li><a href="#media">Media Pembelajaran</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="beranda">
+            <h1>calcuLust</h1>
+            <h2>Selamat datang di calcuLust!</h2>
+            <p>Website sederhana untuk membantu belajar kalkulus dan mengelola tugas akademik dengan lebih terstruktur.</p>
+            <a href="#planner"><button type="button">Mulai?</button></a>
+        </section>
+
+        <section id="planner">
+            <h2>Study Planner Kalkulus</h2>
+            <div class="planner-container">
+                <form id="task-form">
+                    <div class="form-group">
+                        <label for="task-name">Nama Tugas:</label>
+                        <input type="text" id="task-name" placeholder="Contoh: Integral" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-date">Deadline:</label>
+                        <input type="date" id="task-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-category">Kategori:</label>
+                        <select id="task-category">
+                            <option value="Tugas">Tugas</option>
+                            <option value="Eksplorasi Kelompok">Eksplorasi Kelompok</option>
+                            <option value="Eksplorasi Mandiri">Eksplorasi Mandiri</option>
+                            <option value="Kuis">Kuis</option>
+                            <option value="Ujian">Ujian</option>
+                        </select>
+                    </div>
+                    <button type="submit">Tambah Tugas</button>
+                </form>
+
+                <div class="task-list-wrapper">
+                    <h3>Daftar Tugas</h3>
+                    <div id="progress-container">
+                        <p>Proses Selesai: <span id="progress-text">0%</span></p>
+                    </div>
+                    <ul id="task-list">
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="kalkulator">
+            <h2>Kalkulator Matematika Sederhana</h2>
+            <div class="calc-box">
+                <input type="text" id="calc-screen" readonly>
+                <div class="calc-buttons">
+                    <button onclick="clearCalc()">C</button>
+                    <button onclick="appendCalc('/')">/</button>
+                    <button onclick="appendCalc('*')">x</button>
+                    <button onclick="appendCalc('-')">-</button>
+                    <button onclick="appendCalc('7')">7</button>
+                    <button onclick="appendCalc('8')">8</button>
+                    <button onclick="appendCalc('9')">9</button>
+                    <button onclick="appendCalc('+')">+</button>
+                    <button onclick="appendCalc('4')">4</button>
+                    <button onclick="appendCalc('5')">5</button>
+                    <button onclick="appendCalc('6')">6</button>
+                    <button onclick="calculateResult()">=</button>
+                    <button onclick="appendCalc('1')">1</button>
+                    <button onclick="appendCalc('2')">2</button>
+                    <button onclick="appendCalc('3')">3</button>
+                    <button onclick="appendCalc('0')">0</button>
+                </div>
+            </div>
+        </section>
+
+        <section id="media">
+            <h2>Media Pembelajaran</h2>
+            <p>Akses materi kalkulus melalui tautan di bawah ini:</p>
+            <div class="media-grid">
+                <article class="media-card">
+                    <h3>Sistem Bilangan</h3>
+                    <p>Mempelajari dasar-dasar sistem bilangan real, pertidaksamaan dan nilai mutlak.</p>
+                    <a href="sistem-bilangan.html" target="_blank"><button>Sistem Bilangan</button></a>
+                </article>
+                <article class="media-card">
+                    <h3>Fungsi</h3>
+                    <p>Mempelajari dasar-dasar fungsi, grafiknya dan operasi komposisi.</p>
+                    <a href="fungsi-transenden.html" target="_blank"><button>Fungsi Transenden</button></a>
+                    <a href="fungsi-trigonometri.html" target="_blank"><button>Fungsi Trigonometri</button></a>
+                </article>
+                <article class="media-card">
+                    <h3> Website Khusus Kalkulus </h3>
+                    <p>Website khusus yang dilengkapi dengan ringkasan rumus, materi dan AI.</p>
+                    <a href="https://the-world-of-calculus.netlify.app" target="_blank"><button>Kalkulus</button></a>
+                </article>
+            </div>
+        </section>
+
+        <section id="tentang">
+            <h2>Tentang calcuLust</h2>
+            <p><b>calcuLust</b> Website ini dirancang untuk membantu sesama mahasiswa dalam mengakses sumber belajar kalkulus sekaligus mengatur tugas akademik secara terstruktur dan efisien.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 calcuLust. Made with Love - Rizz.</p>
+    </footer>
+
+    <script src="calculust.js"></script>
+</body>
+</html>

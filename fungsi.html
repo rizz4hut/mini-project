@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Interaktif Sistem Bilangan & Pertidaksamaan | Kalkulus</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- KaTeX for LaTeX Math Rendering -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/katex.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.8/contrib/auto-render.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        orange: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                            700: '#c2410c',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #fb923c;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #ea580c;
+        }
+        .venn-box {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .venn-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(249, 115, 22, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-50/70 via-rose-50/50 via-amber-50/40 to-slate-50 text-slate-800 font-sans min-h-screen flex flex-col antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-md text-slate-800 border-b border-orange-200/80 sticky top-0 z-50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="p-2.5 bg-orange-500 rounded-xl shadow-md shadow-orange-500/20 flex items-center justify-center">
+                    <i class="fa-solid fa-square-root-variable text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg leading-tight tracking-wide flex items-center gap-2 text-slate-900">
+                        Sistem Bilangan & Pertidaksamaan
+                        <span class="text-xs font-semibold bg-orange-100 text-orange-700 border border-orange-300 px-2.5 py-0.5 rounded-full">Kalkulus</span>
+                    </h1>
+                    <p class="text-xs text-slate-500">Dosen Pengampu: <span class="font-semibold text-orange-600">Enjun Junaeti, M.Si.</span></p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex items-center gap-1 bg-slate-100/90 p-1 rounded-xl border border-slate-200 text-xs sm:text-sm overflow-x-auto max-w-full custom-scrollbar">
+                <button onclick="switchTab('hierarki')" id="tab-hierarki" class="tab-btn px-3 py-2 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap bg-orange-500 text-white shadow-sm">
+                    <i class="fa-solid fa-layer-group"></i> Hierarki Bilangan
+                </button>
+                <button onclick="switchTab('pertidaksamaan')" id="tab-pertidaksamaan" class="tab-btn px-3 py-2 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-orange-100/60">
+                    <i class="fa-solid fa-less-than-equal"></i> Pertidaksamaan
+                </button>
+                <button onclick="switchTab('mutlak')" id="tab-mutlak" class="tab-btn px-3 py-2 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-orange-100/60">
+                    <i class="fa-solid fa-arrows-left-right-to-line"></i> Nilai Mutlak
+                </button>
+                <button onclick="switchTab('kuis')" id="tab-kuis" class="tab-btn px-3 py-2 rounded-lg font-medium transition-all duration-200 flex items-center gap-2 whitespace-nowrap text-slate-600 hover:text-slate-900 hover:bg-orange-100/60">
+                    <i class="fa-solid fa-graduation-cap"></i> Kuis Interaktif
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================= TAB 1: HIERARKI BILANGAN ================= -->
+        <section id="sec-hierarki" class="tab-content space-y-6">
+            <!-- Overview & CS Perspective Banner -->
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm grid grid-cols-1 md:grid-cols-3 gap-6 backdrop-blur-sm">
+                <div class="md:col-span-2 space-y-3">
+                    <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                        <i class="fa-solid fa-book-bookmark text-orange-500"></i>
+                        Konsep Sistem Bilangan Real ($\mathbb{R}$)
+                    </h2>
+                    <p class="text-slate-600 text-sm leading-relaxed">
+                        Dalam kalkulus, <strong class="font-bold text-orange-600">Sistem Bilangan Real</strong> ($\mathbb{R}$) adalah himpunan fondasi dasar tempat semua operasi fungsi, limit, turunan, dan integral bekerja. Bilangan real terdiri dari bilangan <strong class="font-bold text-orange-600">rasional</strong> ($\mathbb{Q}$) dan <strong class="font-bold text-orange-600">irasional</strong> ($\mathbb{I}$).
+                    </p>
+                    <div class="flex flex-wrap gap-2 text-xs pt-1">
+                        <span class="bg-orange-50/80 border border-orange-200 px-2.5 py-1 rounded-md text-orange-800 font-mono">$\mathbb{N} \subset \mathbb{W} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$</span>
+                        <span class="bg-orange-100/60 border border-orange-300 text-orange-700 px-2.5 py-1 rounded-md font-mono">$\mathbb{I} = \mathbb{R} \setminus \mathbb{Q}$</span>
+                    </div>
+                </div>
+                <div class="bg-slate-50 text-slate-700 p-4 rounded-xl border border-slate-200 text-xs space-y-2 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 text-orange-600 font-bold mb-1">
+                            <i class="fa-solid fa-code text-sm"></i> Relevansi dengan Ilmu Komputer
+                        </div>
+                        <p class="text-slate-600 leading-relaxed">
+                            Di komputer, tipe data seperti <code class="text-orange-700 font-mono bg-orange-100/60 px-1 py-0.5 rounded">uint</code> ($\mathbb{N}$), <code class="text-orange-700 font-mono bg-orange-100/60 px-1 py-0.5 rounded">int</code> ($\mathbb{Z}$), dan <code class="text-orange-700 font-mono bg-orange-100/60 px-1 py-0.5 rounded">float/double</code> ($\mathbb{Q}$) adalah representasi bilangan matematis yang memiliki keterbatasan memori (presisi & overflow).
+                        </p>
+                    </div>
+                    <div class="text-[11px] text-slate-500 border-t border-slate-200 pt-2 flex justify-between">
+                        <span>Presisi Floating Point (IEEE 754)</span>
+                        <span class="text-orange-600 font-mono">Batas 2⁶⁴ bit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Visual Hierarchy & Inspector -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Interactive Euler Set Diagram (8 cols) -->
+                <div class="lg:col-span-7 bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm flex flex-col justify-between">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-sitemap text-orange-500"></i> Diagram Inklusi Himpunan Bilangan
+                        </h3>
+                        <span class="text-xs text-slate-500">Klik komponen diagram untuk detail</span>
+                    </div>
+
+                    <!-- Interactive Diagram Container -->
+                    <div class="relative w-full aspect-[4/3] bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col justify-between overflow-hidden">
+                        <!-- Real Numbers (R) Outer Box -->
+                        <div onclick="selectSet('R')" id="box-R" class="venn-box relative w-full h-full border-2 border-orange-400 bg-orange-50/40 rounded-lg p-3 cursor-pointer group">
+                            <span class="font-bold text-orange-800 bg-white/90 border border-orange-300 px-2 py-0.5 rounded text-xs shadow-sm">Real ($\mathbb{R}$)</span>
+                            
+                            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 h-[calc(100%-2rem)] mt-2">
+                                <!-- Rational (Q) Sub-box (8 cols) -->
+                                <div onclick="event.stopPropagation(); selectSet('Q')" id="box-Q" class="sm:col-span-8 venn-box border-2 border-blue-400 bg-blue-50/60 rounded-lg p-2.5 cursor-pointer relative">
+                                    <span class="font-bold text-blue-800 bg-white/90 border border-blue-300 px-2 py-0.5 rounded text-xs shadow-sm">Rasional ($\mathbb{Q}$)</span>
+                                    
+                                    <!-- Integers (Z) Sub-box -->
+                                    <div onclick="event.stopPropagation(); selectSet('Z')" id="box-Z" class="venn-box mt-2 border-2 border-emerald-400 bg-emerald-50/60 rounded-lg p-2 cursor-pointer">
+                                        <span class="font-bold text-emerald-800 bg-white/90 border border-emerald-300 px-1.5 py-0.5 rounded text-[11px] shadow-sm">Bulat ($\mathbb{Z}$)</span>
+                                        
+                                        <!-- Whole (W) Sub-box -->
+                                        <div onclick="event.stopPropagation(); selectSet('W')" id="box-W" class="venn-box mt-1.5 border-2 border-amber-400 bg-amber-50/60 rounded-lg p-1.5 cursor-pointer">
+                                            <span class="font-bold text-amber-800 bg-white/90 border border-amber-300 px-1.5 py-0.5 rounded text-[10px] shadow-sm">Cacah ($\mathbb{W}$)</span>
+                                            
+                                            <!-- Natural (N) Sub-box -->
+                                            <div onclick="event.stopPropagation(); selectSet('N')" id="box-N" class="venn-box mt-1 border-2 border-purple-400 bg-purple-100/60 rounded-lg p-1 text-center cursor-pointer">
+                                                <span class="font-bold text-purple-800 bg-white/90 border border-purple-300 px-1.5 py-0.5 rounded text-[10px] shadow-sm">Asli ($\mathbb{N}$)</span>
+                                                <div class="text-[10px] text-purple-900 font-mono mt-0.5">1, 2, 3, 100...</div>
+                                            </div>
+                                            <div class="text-[10px] text-amber-900 font-mono text-right pr-1">0</div>
+                                        </div>
+                                        <div class="text-[10px] text-emerald-900 font-mono text-right pr-1">-1, -5, -42</div>
+                                    </div>
+                                    <div class="text-[10px] text-blue-900 font-mono mt-1">1/2, -0.75, 0.333...</div>
+                                </div>
+
+                                <!-- Irrational (I) Sub-box (4 cols) -->
+                                <div onclick="event.stopPropagation(); selectSet('I')" id="box-I" class="sm:col-span-4 venn-box border-2 border-rose-400 bg-rose-50/60 rounded-lg p-2.5 cursor-pointer flex flex-col justify-between">
+                                    <div>
+                                        <span class="font-bold text-rose-800 bg-white/90 border border-rose-300 px-2 py-0.5 rounded text-xs shadow-sm">Irasional ($\mathbb{I}$)</span>
+                                        <p class="text-[11px] text-rose-950 mt-2">Tidak bisa diubah ke $\frac{a}{b}$. Desimal tak berulang & tak terbatas.</p>
+                                    </div>
+                                    <div class="text-xs text-rose-900 font-mono bg-white/80 p-1.5 rounded border border-rose-200 text-center shadow-sm">
+                                        $\sqrt{2}, \pi, e$
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Number Inspector & Detail Box (5 cols) -->
+                <div class="lg:col-span-5 space-y-6 flex flex-col justify-between">
+                    <!-- Live Number Evaluator -->
+                    <div class="bg-white/90 p-5 rounded-2xl border border-orange-200/80 shadow-sm space-y-3">
+                        <h3 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass-chart text-orange-500"></i> Inspector Bilangan Interaktif
+                        </h3>
+                        <p class="text-xs text-slate-500">Ketik angka atau ekspresi matematis untuk memeriksa himpunannya:</p>
+                        
+                        <div class="space-y-2">
+                            <div class="relative">
+                                <input type="text" id="inspector-input" value="-3.5" oninput="inspectNumber()" placeholder="Contoh: -5, 3/4, sqrt(2), pi, 0, 7/0" class="w-full pl-3 pr-10 py-2 text-sm bg-slate-50 border border-slate-300 text-slate-900 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500 focus:bg-white font-mono transition-all">
+                                <button onclick="clearInspector()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-700">
+                                    <i class="fa-solid fa-xmark"></i>
+                                </button>
+                            </div>
+
+                            <!-- Error Message Banner -->
+                            <div id="inspector-error" class="hidden bg-rose-50 border border-rose-300 text-rose-800 p-2.5 rounded-xl text-xs flex items-center gap-2">
+                                <i class="fa-solid fa-circle-exclamation text-rose-500 text-base"></i>
+                                <span id="inspector-error-msg">Aturan Matematis Dilanggar!</span>
+                            </div>
+
+                            <!-- Preset Shortcut Buttons -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                <button onclick="setInspectorValue('5')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">5</button>
+                                <button onclick="setInspectorValue('0')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">0</button>
+                                <button onclick="setInspectorValue('-12')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">-12</button>
+                                <button onclick="setInspectorValue('3/4')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">3/4</button>
+                                <button onclick="setInspectorValue('sqrt(2)')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">√2</button>
+                                <button onclick="setInspectorValue('pi')" class="text-[11px] bg-slate-100 hover:bg-orange-100 border border-slate-200 text-slate-700 hover:text-orange-800 px-2 py-1 rounded-lg font-mono">π</button>
+                                <button onclick="setInspectorValue('5/0')" class="text-[11px] bg-rose-100 hover:bg-rose-200 text-rose-800 px-2 py-1 rounded-lg font-mono border border-rose-300">5/0 (Error)</button>
+                            </div>
+                        </div>
+
+                        <!-- Active Set Inclusion Tags -->
+                        <div id="set-membership-tags" class="flex flex-wrap gap-1.5 pt-2 border-t border-slate-200">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Selected Set Detail Card -->
+                    <div id="set-detail-card" class="bg-slate-50 text-slate-800 p-5 rounded-2xl border border-orange-200 space-y-3 flex-grow flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <h4 id="detail-set-title" class="text-base font-bold text-orange-600">Himpunan Bilangan Rasional ($\mathbb{Q}$)</h4>
+                                <span id="detail-set-badge" class="font-mono text-xs bg-orange-100 text-orange-800 px-2 py-0.5 rounded border border-orange-200 shadow-sm">$\mathbb{Q}$</span>
+                            </div>
+                            <p id="detail-set-desc" class="text-xs text-slate-600 mt-2 leading-relaxed">
+                                Bilangan yang dapat dinyatakan dalam bentuk pecahan $\frac{a}{b}$ dengan $a, b \in \mathbb{Z}$ dan $b \neq 0$.
+                            </p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-slate-200 text-xs space-y-1 font-mono shadow-sm">
+                            <div class="text-orange-600 text-[10px]">REPRESENTASI ILMU KOMPUTER</div>
+                            <div id="detail-cs-note" class="text-emerald-700">float, double (presisi floating-point terbatas)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: PERTIDAKSAMAAN SATU VARIABEL ================= -->
+        <section id="sec-pertidaksamaan" class="tab-content hidden space-y-6">
+            <!-- Theory Banner -->
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-less-than-equal text-orange-500"></i>
+                    Pertidaksamaan Satu Variabel & Uji Tanda Interval
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Pertidaksamaan adalah kalimat terbuka yang memuat tanda $<, \le, >, \ge$. Menyelesaikan pertidaksamaan berarti mencari himpunan semua nilai real $x$ yang memenuhi pertidaksamaan tersebut.
+                </p>
+                <!-- Key Properties Alert -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs pt-1">
+                    <div class="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-xl flex items-start gap-2">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-600 mt-0.5"></i>
+                        <div>
+                            <strong class="font-bold text-amber-700 block mb-0.5">Aturan Pembalikan Tanda:</strong>
+                            <p>Jika kedua ruas dikali/dibagi bilangan negatif, tanda pertidaksamaan <strong class="font-bold text-slate-900">wajib dibalik</strong>.</p>
+                        </div>
+                    </div>
+                    <div class="bg-blue-50 border border-blue-200 text-blue-900 p-3 rounded-xl flex items-start gap-2">
+                        <i class="fa-solid fa-circle-info text-blue-600 mt-0.5"></i>
+                        <div>
+                            <strong class="font-bold text-blue-700 block mb-0.5">Penyebut $\neq 0$:</strong>
+                            <p>Pada pertidaksamaan rasional $\frac{P(x)}{Q(x)} \le 0$, titik kritis $Q(x)=0$ selalu <strong class="font-bold text-slate-900">terbuka</strong> (selalu eksklusif).</p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 p-3 rounded-xl flex items-start gap-2">
+                        <i class="fa-solid fa-check-double text-emerald-600 mt-0.5"></i>
+                        <div>
+                            <strong class="font-bold text-emerald-700 block mb-0.5">Uji Tanda Interval:</strong>
+                            <p>Tentukan titik-titik kritis (pembuat nol), bagi garis bilangan, lalu uji sampel di setiap daerah.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Inequality Solver Suite -->
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm space-y-6">
+                <!-- Mode Selector -->
+                <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div class="font-bold text-slate-900 text-base">
+                        Simulasi Interactive Solver:
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="setIneqMode('linear')" id="btn-mode-linear" class="ineq-mode-btn text-xs px-3 py-1.5 rounded-lg border font-medium transition-all bg-orange-500 text-white border-orange-500 shadow-sm">Linear (ax + b ≤ c)</button>
+                        <button onclick="setIneqMode('quadratic')" id="btn-mode-quadratic" class="ineq-mode-btn text-xs px-3 py-1.5 rounded-lg border font-medium text-slate-600 hover:bg-slate-100 border-slate-300">Kuadrat (ax² + bx + c ≤ 0)</button>
+                        <button onclick="setIneqMode('rational')" id="btn-mode-rational" class="ineq-mode-btn text-xs px-3 py-1.5 rounded-lg border font-medium text-slate-600 hover:bg-slate-100 border-slate-300">Rasional ((ax+b)/(cx+d) ≤ e)</button>
+                    </div>
+                </div>
+
+                <!-- Input Controls Section -->
+                <div id="ineq-controls-container" class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <!-- Dynamic Controls inserted by JS -->
+                </div>
+
+                <!-- Error Warning Box for Mathematical Violations -->
+                <div id="ineq-error-box" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-800 p-4 rounded-xl text-xs space-y-1">
+                    <div class="font-bold flex items-center gap-2 text-rose-600 text-sm">
+                        <i class="fa-solid fa-ban text-base"></i> ATURAN MATEMATIS DILANGGAR!
+                    </div>
+                    <p id="ineq-error-text">Terjadi pembagian dengan nol atau parameter tidak valid.</p>
+                </div>
+
+                <!-- Solution Steps & Mathematical Breakdown -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left: Mathematical Steps -->
+                    <div class="bg-slate-50 text-slate-800 p-5 rounded-xl space-y-3 font-mono text-xs border border-slate-200 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div class="text-orange-600 text-[10px] font-bold tracking-wider mb-1 uppercase">Langkah-Langkah Solusi Sistematis</div>
+                            <div id="ineq-latex-steps" class="space-y-2 text-slate-700 overflow-x-auto py-1">
+                                <!-- Steps rendered here -->
+                            </div>
+                        </div>
+                        <div class="bg-orange-50 border border-orange-300 p-3 rounded-lg text-orange-900 mt-3">
+                            <span class="text-[10px] text-orange-700 block font-bold">HIMPUNAN PENYELESAIAN (HP):</span>
+                            <div id="ineq-hp-result" class="text-sm font-bold text-slate-900 mt-0.5">---</div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Number Line Visual Canvas -->
+                    <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 flex flex-col justify-between space-y-4 shadow-sm">
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="text-xs font-bold text-orange-600 flex items-center gap-1">
+                                    <i class="fa-solid fa-chart-line text-orange-500"></i> Visualisasi Uji Tanda & Interval HP
+                                </span>
+                                <span class="text-[10px] bg-white text-slate-700 px-2 py-0.5 rounded font-mono border border-slate-200 shadow-sm">Garis Bilangan Real $\mathbb{R}$</span>
+                            </div>
+                            <div class="w-full bg-white border border-slate-200 rounded-xl p-4 shadow-inner">
+                                <canvas id="ineq-canvas" class="w-full h-32 block"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between text-[11px] text-slate-700 bg-white p-2.5 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Lingkaran Penuh: Termasuk ($\le, \ge$)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border-2 border-orange-500 bg-white inline-block"></span> Lingkaran Kosong: Eksklusif ($<, >$, /0)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: NILAI MUTLAK ================= -->
+        <section id="sec-mutlak" class="tab-content hidden space-y-6">
+            <!-- Theory Header -->
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm space-y-3">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-solid fa-arrows-left-right-to-line text-orange-500"></i>
+                    Konsep Geometris & Sifat Nilai Mutlak
+                </h2>
+                <p class="text-slate-600 text-sm leading-relaxed">
+                    Nilai mutlak $|x|$ didefinisikan secara geometris sebagai <strong class="font-bold text-orange-600">jarak</strong> antara titik $x$ dan $0$ pada garis bilangan real. Karena jarak tidak pernah negatif, maka $|x| \ge 0$ untuk setiap $x \in \mathbb{R}$.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs pt-1">
+                    <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-1">
+                        <strong class="text-orange-600 font-bold">Definisi Aljabar:</strong>
+                        <div class="font-mono text-slate-800 bg-white p-2 rounded border border-slate-200 shadow-sm">
+                            $$|x| = \begin{cases} x, & \text{jika } x \ge 0 \\ -x, & \text{jika } x < 0 \end{cases}$$
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 p-3 rounded-xl space-y-1">
+                        <strong class="text-orange-600 font-bold">Sifat Utama Pertidaksamaan ($a > 0$):</strong>
+                        <ul class="list-disc list-inside text-slate-700 space-y-1 font-mono">
+                            <li>$|x| \le a \iff -a \le x \le a$</li>
+                            <li>$|x| \ge a \iff x \le -a \text{ atau } x \ge a$</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Distance Visualizer: |x - c| <= r -->
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">
+                            Simulasi Geometris: Pertidaksamaan $|x - c| \le r$ (Jarak Pusat dan Jangkauan)
+                        </h3>
+                        <p class="text-xs text-slate-500">Mencari semua titik $x$ yang berjarak tidak lebih dari $r$ dari titik pusat $c$.</p>
+                    </div>
+                    <div id="mutlak-formula-preview" class="text-sm font-bold bg-orange-50 text-orange-600 px-3 py-1.5 rounded-xl border border-orange-200 font-mono shadow-sm">
+                        $|x - 2| \le 3$
+                    </div>
+                </div>
+
+                <!-- Controls Sliders -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 flex justify-between">
+                            <span>Titik Pusat ($c$):</span>
+                            <span id="val-center" class="font-mono text-orange-600">2</span>
+                        </label>
+                        <input type="range" id="slider-center" min="-10" max="10" value="2" step="1" oninput="updateMutlakSim()" class="w-full mt-2 accent-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 flex justify-between">
+                            <span>Jarak / Jari-jari ($r$):</span>
+                            <span id="val-radius" class="font-mono text-orange-600">3</span>
+                        </label>
+                        <input type="range" id="slider-radius" min="0" max="10" value="3" step="0.5" oninput="updateMutlakSim()" class="w-full mt-2 accent-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-slate-700 flex justify-between">
+                            <span>Uji Titik $x$ (Drag):</span>
+                            <span id="val-testx" class="font-mono text-orange-600">4</span>
+                        </label>
+                        <input type="range" id="slider-testx" min="-15" max="15" value="4" step="0.5" oninput="updateMutlakSim()" class="w-full mt-2 accent-orange-500">
+                    </div>
+                </div>
+
+                <!-- Absolute Value Validation Alert -->
+                <div id="mutlak-error-box" class="hidden bg-rose-50 border border-rose-300 text-rose-800 p-3.5 rounded-xl text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation text-rose-500 text-base"></i>
+                    <span id="mutlak-error-text">Peringatan Matematis!</span>
+                </div>
+
+                <!-- Distance Visualizer Canvas -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 text-slate-800 space-y-4 shadow-sm">
+                    <div class="flex justify-between items-center text-xs">
+                        <span class="text-slate-700 font-bold"><i class="fa-solid fa-ruler-horizontal text-emerald-600"></i> Visualisasi Garis Jarak</span>
+                        <span id="testx-status-badge" class="px-2.5 py-1 rounded-full font-bold text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300">
+                            Status: MEMENUHI PERTIDAKSAMAAN
+                        </span>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-inner">
+                        <canvas id="mutlak-canvas" class="w-full h-36 block"></canvas>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="text-slate-500 text-[10px] block font-semibold">RENTANG SOLUSI</span>
+                            <span id="mutlak-sol-range" class="font-mono text-orange-700 font-bold">[-1, 5]</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="text-slate-500 text-[10px] block font-semibold">JARAK DARI PUSAT ($|x - c|$)</span>
+                            <span id="mutlak-test-dist" class="font-mono text-amber-700 font-bold">|4 - 2| = 2</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+                            <span class="text-slate-500 text-[10px] block font-semibold">PERBANDINGAN TERHADAP $r$</span>
+                            <span id="mutlak-test-comp" class="font-mono text-emerald-700 font-bold">2 ≤ 3 (TRUE)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: KUIS INTERAKTIF ================= -->
+        <section id="sec-kuis" class="tab-content hidden space-y-6">
+            <div class="bg-white/90 p-6 rounded-2xl border border-orange-200/80 shadow-sm space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap text-orange-500"></i>
+                            Kuis & Uji Pemahaman Konseptual
+                        </h2>
+                        <p class="text-slate-600 text-sm">Uji pemahaman Anda mengenai himpunan bilangan, penyelesaian pertidaksamaan, dan sifat nilai mutlak.</p>
+                    </div>
+                    <div id="quiz-score-badge" class="bg-orange-100 border border-orange-300 text-orange-800 font-bold text-sm px-4 py-2 rounded-xl shadow-sm">
+                        Skor: <span id="quiz-score">0</span> / 4
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Questions Container -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="quiz-container">
+                <!-- Dynamically rendered quiz cards -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white/90 backdrop-blur-md text-slate-500 text-xs py-6 border-t border-orange-200/80 mt-auto shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 text-center space-y-2">
+            <p>© 2026 Media Pembelajaran Interaktif Kalkulus — Dosen Pengampu: <span class="font-semibold text-orange-600">Enjun Junaeti, M.Si.</span></p>
+            <p class="text-slate-500">Dirancang khusus untuk visualisasi intuitif hierarki sistem bilangan, validasi batasan domain matematis, dan solusi pertidaksamaan real.</p>
+        </div>
+    </footer>
+
+    <script>
+        /* ================= STATE MANAGEMENT ================= */
+        let currentTab = 'hierarki';
+        let currentIneqMode = 'linear';
+        let quizScore = 0;
+        let answeredQuestions = new Set();
+
+        // Konfigurasi Standar KaTeX Rendering
+        const katexOptions = {
+            delimiters: [
+                {left: '$$', right: '$$', display: true},
+                {left: '$', right: '$', display: false}
+            ],
+            throwOnError: false
+        };
+
+        // Data Hierarki Bilangan Detail
+        const setDetails = {
+            'N': {
+                title: 'Himpunan Bilangan Asli (Natural Numbers, $\\mathbb{N}$)',
+                badge: '$\\mathbb{N} = \\{1, 2, 3, 4, ...\\}$',
+                desc: 'Bilangan bulat positif yang digunakan untuk membilang objek secara alami. Tidak memuat nol maupun bilangan negatif.',
+                csNote: 'Representasi uint (unsigned integer) dalam pemrograman C/C++/Java (misal: uint8_t 0 s/d 255).'
+            },
+            'W': {
+                title: 'Himpunan Bilangan Cacah (Whole Numbers, $\\mathbb{W}$)',
+                badge: '$\\mathbb{W} = \\{0, 1, 2, 3, ...\\}$',
+                desc: 'Gabungan dari bilangan asli dengan angka Nol ($0$). Penting sebagai indeks awal array dalam struktur data komputer (0-indexed).',
+                csNote: 'Sangat identik dengan indeks array (0, 1, 2, ... n-1) dan ukuran memori non-negatif.'
+            },
+            'Z': {
+                title: 'Himpunan Bilangan Bulat (Integers, $\\mathbb{Z}$)',
+                badge: '$\\mathbb{Z} = \\{..., -2, -1, 0, 1, 2, ...\\}$',
+                desc: 'Berasal dari kata Jerman "Zahlen". Memuat bilangan bulat negatif, nol, dan bulat positif.',
+                csNote: 'Tipe data int32 / int64 dengan komplement dua (Two\'s Complement) untuk menyimpan tanda negatif.'
+            },
+            'Q': {
+                title: 'Himpunan Bilangan Rasional (Rational Numbers, $\\mathbb{Q}$)',
+                badge: '$\\mathbb{Q} = \\left\\{\\frac{a}{b} \\mid a,b \\in \\mathbb{Z}, b \\neq 0\\right\\}$',
+                desc: 'Bilangan yang dapat ditulis sebagai rasio dua bilangan bulat. Bentuk desimalnya selalu berhenti atau berulang secara teratur.',
+                csNote: 'Representasi floating-point IEEE 754 (float/double). Memiliki limitasi presisi (misal: 0.1 + 0.2 != 0.3).'
+            },
+            'I': {
+                title: 'Himpunan Bilangan Irasional (Irrational Numbers, $\\mathbb{I}$)',
+                badge: '$\\mathbb{I} = \\mathbb{R} \\setminus \\mathbb{Q}$',
+                desc: 'Bilangan real yang TIDAK dapat dinyatakan sebagai $\\frac{a}{b}$. Desimalnya tak berhingga dan tidak memiliki pola berulang.',
+                csNote: 'Memerlukan pustaka simbolik (seperti SymPy) atau konstanta aproksimasi tinggi (M_PI, M_E).'
+            },
+            'R': {
+                title: 'Himpunan Bilangan Real (Real Numbers, $\\mathbb{R}$)',
+                badge: '$\\mathbb{R} = \\mathbb{Q} \\cup \\mathbb{I}$',
+                desc: 'Himpunan semua titik sepanjang garis bilangan kontinu. Landasan utama semua analisis kalkulus.',
+                csNote: 'Sistem bilangan kontinu yang disimulasikan secara diskrit di dalam komputer.'
+            }
+        };
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderMathInElement(document.body, katexOptions);
+            inspectNumber();
+            setIneqMode('linear');
+            updateMutlakSim();
+            initQuiz();
+
+            // Resize listeners for visual canvases
+            window.addEventListener('resize', () => {
+                drawIneqCanvas();
+                drawMutlakCanvas();
+            });
+        });
+
+        // Tab Switching Logic
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:text-slate-900', 'hover:bg-orange-100/60');
+            });
+
+            document.getElementById(`sec-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.add('bg-orange-500', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'hover:text-slate-900', 'hover:bg-orange-100/60');
+
+            // Trigger canvas redraws when switching tabs
+            setTimeout(() => {
+                if (tabId === 'pertidaksamaan') drawIneqCanvas();
+                if (tabId === 'mutlak') drawMutlakCanvas();
+                renderMathInElement(document.getElementById(`sec-${tabId}`), katexOptions);
+            }, 50);
+        }
+
+        // Inspector Number Evaluation & Error Handling
+        function setInspectorValue(val) {
+            document.getElementById('inspector-input').value = val;
+            inspectNumber();
+        }
+
+        function clearInspector() {
+            document.getElementById('inspector-input').value = '';
+            inspectNumber();
+        }
+
+        function inspectNumber() {
+            const raw = document.getElementById('inspector-input').value.trim();
+            const errBox = document.getElementById('inspector-error');
+            const tagsContainer = document.getElementById('set-membership-tags');
+            
+            errBox.classList.add('hidden');
+            tagsContainer.innerHTML = '';
+
+            if (!raw) {
+                selectSet('Q');
+                return;
+            }
+
+            // Check Mathematical Violations (Division by Zero)
+            if (raw.includes('/0') || raw.includes('/ 0')) {
+                showInspectorError("Pembagian dengan nol (0) tidak terdefinisi dalam matematis!");
+                highlightVennBoxes([]);
+                return;
+            }
+
+            let numVal = null;
+            let isIrrational = false;
+
+            try {
+                if (raw.toLowerCase() === 'pi' || raw.toLowerCase() === 'π') {
+                    numVal = Math.PI;
+                    isIrrational = true;
+                } else if (raw.toLowerCase() === 'e') {
+                    numVal = Math.E;
+                    isIrrational = true;
+                } else if (raw.startsWith('sqrt(') && raw.endsWith(')')) {
+                    const inner = parseFloat(raw.substring(5, raw.length - 1));
+                    if (isNaN(inner) || inner < 0) {
+                        showInspectorError("Akar kuadrat dari bilangan negatif bukan bilangan Real (Kompleks/Imajiner)!");
+                        highlightVennBoxes([]);
+                        return;
+                    }
+                    numVal = Math.sqrt(inner);
+                    isIrrational = !Number.isInteger(numVal);
+                } else if (raw.includes('/')) {
+                    const parts = raw.split('/');
+                    const n = parseFloat(parts[0]);
+                    const d = parseFloat(parts[1]);
+                    if (d === 0) {
+                        showInspectorError("Pembagian dengan nol tidak diperbolehkan!");
+                        highlightVennBoxes([]);
+                        return;
+                    }
+                    if (isNaN(n) || isNaN(d)) throw new Error("Invalid");
+                    numVal = n / d;
+                    isIrrational = false;
+                } else {
+                    numVal = Number(raw);
+                    if (isNaN(numVal)) {
+                        showInspectorError("Format masukan bilangan tidak dikenali.");
+                        highlightVennBoxes([]);
+                        return;
+                    }
+                }
+            } catch (e) {
+                showInspectorError("Ekspresi tidak valid.");
+                highlightVennBoxes([]);
+                return;
+            }
+
+            // Determine set membership
+            let sets = ['R'];
+            if (isIrrational) {
+                sets.push('I');
+                selectSet('I');
+            } else {
+                sets.push('Q');
+                // Check if integer
+                if (Number.isInteger(numVal)) {
+                    sets.push('Z');
+                    if (numVal >= 0) {
+                        sets.push('W');
+                        if (numVal > 0) {
+                            sets.push('N');
+                            selectSet('N');
+                        } else {
+                            selectSet('W');
+                        }
+                    } else {
+                        selectSet('Z');
+                    }
+                } else {
+                    selectSet('Q');
+                }
+            }
+
+            highlightVennBoxes(sets);
+
+            // Render tags
+            const badgeMap = {
+                'R': { name: 'Real (ℝ)', bg: 'bg-orange-100 text-orange-800 border-orange-300' },
+                'Q': { name: 'Rasional (ℚ)', bg: 'bg-blue-100 text-blue-800 border-blue-300' },
+                'I': { name: 'Irasional (𝕀)', bg: 'bg-rose-100 text-rose-800 border-rose-300' },
+                'Z': { name: 'Bulat (ℤ)', bg: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+                'W': { name: 'Cacah (𝕎)', bg: 'bg-amber-100 text-amber-800 border-amber-300' },
+                'N': { name: 'Asli (ℕ)', bg: 'bg-purple-100 text-purple-800 border-purple-300' }
+            };
+
+            sets.forEach(s => {
+                const b = badgeMap[s];
+                tagsContainer.innerHTML += `<span class="text-xs border px-2 py-0.5 rounded-full font-medium shadow-sm ${b.bg}">${b.name}</span>`;
+            });
+        }
+
+        function showInspectorError(msg) {
+            const errBox = document.getElementById('inspector-error');
+            document.getElementById('inspector-error-msg').innerText = msg;
+            errBox.classList.remove('hidden');
+        }
+
+        function highlightVennBoxes(activeSetKeys) {
+            const allKeys = ['R', 'Q', 'Z', 'W', 'N', 'I'];
+            allKeys.forEach(k => {
+                const box = document.getElementById(`box-${k}`);
+                if (box) {
+                    if (activeSetKeys.includes(k)) {
+                        box.style.opacity = '1';
+                        box.style.transform = 'scale(1.01)';
+                        box.style.boxShadow = '0 0 0 3px rgba(249, 115, 22, 0.4)';
+                    } else {
+                        box.style.opacity = '0.35';
+                        box.style.transform = 'scale(1)';
+                        box.style.boxShadow = 'none';
+                    }
+                }
+            });
+        }
+
+        function selectSet(key) {
+            const detail = setDetails[key];
+            if (!detail) return;
+
+            document.getElementById('detail-set-title').innerHTML = detail.title;
+            document.getElementById('detail-set-badge').innerHTML = detail.badge;
+            document.getElementById('detail-set-desc').innerHTML = detail.desc;
+            document.getElementById('detail-cs-note').innerHTML = detail.csNote;
+
+            renderMathInElement(document.getElementById('set-detail-card'), katexOptions);
+        }
+
+        /* ================= PERTIDAKSAMAAN SOLVER & CANVAS ================= */
+        function setIneqMode(mode) {
+            currentIneqMode = mode;
+            document.querySelectorAll('.ineq-mode-btn').forEach(btn => {
+                btn.classList.remove('bg-orange-500', 'text-white', 'border-orange-500', 'shadow-sm');
+                btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'border-slate-300');
+            });
+
+            const activeBtn = document.getElementById(`btn-mode-${mode}`);
+            activeBtn.classList.add('bg-orange-500', 'text-white', 'border-orange-500', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'border-slate-300');
+
+            const container = document.getElementById('ineq-controls-container');
+
+            if (mode === 'linear') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center text-xs">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Koefisien a (variabel x):</label>
+                            <input type="number" id="ineq-a" value="2" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Konstanta b:</label>
+                            <input type="number" id="ineq-b" value="-4" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Operator Tanda:</label>
+                            <select id="ineq-op" onchange="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                                <option value="<=">&le; (Kurang dari sama dengan)</option>
+                                <option value="<">&lt; (Kurang dari)</option>
+                                <option value=">=">&ge; (Lebih dari sama dengan)</option>
+                                <option value=">">&gt; (Lebih dari)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Ruas Kanan c:</label>
+                            <input type="number" id="ineq-c" value="6" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                    </div>
+                `;
+            } else if (mode === 'quadratic') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-center text-xs">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Koefisien a (variabel x²):</label>
+                            <input type="number" id="ineq-a" value="1" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Koefisien b (variabel x):</label>
+                            <input type="number" id="ineq-b" value="-1" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Konstanta c:</label>
+                            <input type="number" id="ineq-c" value="-6" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Operator Tanda:</label>
+                            <select id="ineq-op" onchange="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                                <option value="<=">&le; 0</option>
+                                <option value="<">&lt; 0</option>
+                                <option value=">=">&ge; 0</option>
+                                <option value=">">&gt; 0</option>
+                            </select>
+                        </div>
+                    </div>
+                `;
+            } else if (mode === 'rational') {
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 items-center text-xs">
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Pembilang (ax + b):</label>
+                            <div class="flex gap-1">
+                                <input type="number" id="ineq-a" value="1" placeholder="a" oninput="solveIneq()" class="w-1/2 p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                                <input type="number" id="ineq-b" value="-3" placeholder="b" oninput="solveIneq()" class="w-1/2 p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Penyebut (cx + d):</label>
+                            <div class="flex gap-1">
+                                <input type="number" id="ineq-c" value="1" placeholder="c" oninput="solveIneq()" class="w-1/2 p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                                <input type="number" id="ineq-d" value="2" placeholder="d" oninput="solveIneq()" class="w-1/2 p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Operator Tanda:</label>
+                            <select id="ineq-op" onchange="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                                <option value="<=">&le;</option>
+                                <option value="<">&lt;</option>
+                                <option value=">=">&ge;</option>
+                                <option value=">">&gt;</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="font-bold text-slate-700 block mb-1">Ruas Kanan e:</label>
+                            <input type="number" id="ineq-e" value="0" step="1" oninput="solveIneq()" class="w-full p-2 bg-white border border-slate-300 text-slate-800 rounded-lg font-mono focus:ring-2 focus:ring-orange-500 focus:outline-none">
+                        </div>
+                    </div>
+                `;
+            }
+
+            renderMathInElement(container, katexOptions);
+            solveIneq();
+        }
+
+        let currentIneqState = null;
+
+        function solveIneq() {
+            const errorBox = document.getElementById('ineq-error-box');
+            const stepsEl = document.getElementById('ineq-latex-steps');
+            const hpEl = document.getElementById('ineq-hp-result');
+            errorBox.classList.add('hidden');
+
+            try {
+                if (currentIneqMode === 'linear') {
+                    const a = parseFloat(document.getElementById('ineq-a').value) || 0;
+                    const b = parseFloat(document.getElementById('ineq-b').value) || 0;
+                    const c = parseFloat(document.getElementById('ineq-c').value) || 0;
+                    const op = document.getElementById('ineq-op').value;
+
+                    if (a === 0) {
+                        throw new Error("Koefisien a tidak boleh 0 pada pertidaksamaan linear satu variabel!");
+                    }
+
+                    const targetVal = c - b;
+                    let root = targetVal / a;
+                    let finalOp = op;
+
+                    let isReversed = false;
+                    if (a < 0) {
+                        isReversed = true;
+                        if (op === '<=') finalOp = '>=';
+                        else if (op === '<') finalOp = '>';
+                        else if (op === '>=') finalOp = '<=';
+                        else if (op === '>') finalOp = '<';
+                    }
+
+                    const rootFormatted = Number.isInteger(root) ? root : root.toFixed(2);
+                    
+                    stepsEl.innerHTML = `
+                        <div>1. Kurangi kedua ruas dengan ${b}: $$${a}x \\le ${c - b}$$</div>
+                        <div>2. Bagi kedua ruas dengan ${a} ${isReversed ? '<span class="text-orange-600 font-bold">(Tanda dibalik karena dikali/dibagi bilangan negatif!)</span>' : ''}:</div>
+                        <div>$$x ${finalOp === '<=' ? '\\le' : finalOp === '<' ? '<' : finalOp === '>=' ? '\\ge' : '>'} ${rootFormatted}$$</div>
+                    `;
+
+                    let hpText = "";
+                    if (finalOp === '<=') hpText = `HP = { x | x ≤ ${rootFormatted}, x ∈ ℝ } = (-∞, ${rootFormatted}]`;
+                    else if (finalOp === '<') hpText = `HP = { x | x < ${rootFormatted}, x ∈ ℝ } = (-∞, ${rootFormatted})`;
+                    else if (finalOp === '>=') hpText = `HP = { x | x ≥ ${rootFormatted}, x ∈ ℝ } = [${rootFormatted}, ∞)`;
+                    else if (finalOp === '>') hpText = `HP = { x | x > ${rootFormatted}, x ∈ ℝ } = (${rootFormatted}, ∞)`;
+
+                    hpEl.innerText = hpText;
+
+                    currentIneqState = {
+                        mode: 'linear',
+                        roots: [{ val: root, inclusive: finalOp.includes('=') }],
+                        direction: finalOp.includes('<') ? 'left' : 'right',
+                        minBound: -10,
+                        maxBound: 10
+                    };
+
+                } else if (currentIneqMode === 'quadratic') {
+                    const a = parseFloat(document.getElementById('ineq-a').value) || 0;
+                    const b = parseFloat(document.getElementById('ineq-b').value) || 0;
+                    const c = parseFloat(document.getElementById('ineq-c').value) || 0;
+                    const op = document.getElementById('ineq-op').value;
+
+                    if (a === 0) {
+                        throw new Error("Koefisien a pada x² tidak boleh 0 untuk pertidaksamaan kuadrat!");
+                    }
+
+                    const D = b * b - 4 * a * c;
+                    if (D < 0) {
+                        throw new Error(`Diskriminan D = ${D} < 0 (Akar imajiner). Fungsi kuadrat tidak memotong sumbu-X di bilangan real.`);
+                    }
+
+                    const x1 = (-b - Math.sqrt(D)) / (2 * a);
+                    const x2 = (-b + Math.sqrt(D)) / (2 * a);
+                    const minRoot = Math.min(x1, x2);
+                    const maxRoot = Math.max(x1, x2);
+
+                    const r1Str = Number.isInteger(minRoot) ? minRoot : minRoot.toFixed(2);
+                    const r2Str = Number.isInteger(maxRoot) ? maxRoot : maxRoot.toFixed(2);
+
+                    stepsEl.innerHTML = `
+                        <div>1. Hitung Pembuat Nol (Titik Kritis) dengan Rumus Kuadrat: $$D = b^2 - 4ac = ${D}$$</div>
+                        <div>2. Diperoleh pembuat nol $x_1 = ${r1Str}$ dan $x_2 = ${r2Str}$.</div>
+                        <div>3. Buat interval pada garis bilangan: $(-\\infty, ${r1Str})$, $(${r1Str}, ${r2Str})$, $(${r2Str}, \\infty)$.</div>
+                    `;
+
+                    const inc = op.includes('=');
+                    let hpText = "";
+                    let isBetween = false;
+
+                    // Evaluate test region
+                    if ((a > 0 && op.includes('<')) || (a < 0 && op.includes('>'))) {
+                        isBetween = true;
+                        hpText = `HP = { x | ${r1Str} ${inc ? '≤' : '<'} x ${inc ? '≤' : '<'} ${r2Str} } = ${inc ? '[' : '('}${r1Str}, ${r2Str}${inc ? ']' : ')'}`;
+                    } else {
+                        isBetween = false;
+                        hpText = `HP = { x | x ${inc ? '≤' : '<'} ${r1Str} atau x ${inc ? '≥' : '>'} ${r2Str} } = (-∞, ${r1Str}${inc ? ']' : ')'} ∪ ${inc ? '[' : '('}${r2Str}, ∞)`;
+                    }
+
+                    hpEl.innerText = hpText;
+
+                    currentIneqState = {
+                        mode: 'quadratic',
+                        roots: [
+                            { val: minRoot, inclusive: inc },
+                            { val: maxRoot, inclusive: inc }
+                        ],
+                        isBetween: isBetween,
+                        minBound: Math.min(-10, minRoot - 3),
+                        maxBound: Math.max(10, maxRoot + 3)
+                    };
+
+                } else if (currentIneqMode === 'rational') {
+                    const a = parseFloat(document.getElementById('ineq-a').value) || 0;
+                    const b = parseFloat(document.getElementById('ineq-b').value) || 0;
+                    const c = parseFloat(document.getElementById('ineq-c').value) || 0;
+                    const d = parseFloat(document.getElementById('ineq-d').value) || 0;
+                    const e = parseFloat(document.getElementById('ineq-e').value) || 0;
+                    const op = document.getElementById('ineq-op').value;
+
+                    if (c === 0) {
+                        throw new Error("Koefisien c pada penyebut tidak boleh 0!");
+                    }
+
+                    // (ax+b)/(cx+d) <= e  => (ax+b - e(cx+d)) / (cx+d) <= 0
+                    const numA = a - e * c;
+                    const numB = b - e * d;
+                    const denRoot = -d / c; // Always excluded!
+
+                    if (numA === 0) {
+                        throw new Error("Pertidaksamaan menjadi konstanta pada pembilang.");
+                    }
+
+                    const numRoot = -numB / numA;
+
+                    if (Math.abs(numRoot - denRoot) < 0.0001) {
+                        throw new Error("Titik kritis pembilang dan penyebut berimpit!");
+                    }
+
+                    const rNumStr = Number.isInteger(numRoot) ? numRoot : numRoot.toFixed(2);
+                    const rDenStr = Number.isInteger(denRoot) ? denRoot : denRoot.toFixed(2);
+
+                    stepsEl.innerHTML = `
+                        <div>1. Pindahkan ruas kanan ke kiri hingga ruas kanan = 0.</div>
+                        <div>2. Titik Kritis Pembilang: $x = ${rNumStr}$</div>
+                        <div>3. Titik Kritis Penyebut (Syarat $cx+d \\neq 0$): $x \\neq ${rDenStr}$ <span class="text-rose-600 font-bold">(Selalu Terbuka!)</span></div>
+                    `;
+
+                    const minR = Math.min(numRoot, denRoot);
+                    const maxR = Math.max(numRoot, denRoot);
+                    const incNum = op.includes('=');
+
+                    // Uji tanda pada daerah tengah
+                    const testVal = (minR + maxR) / 2;
+                    const signVal = (numA * testVal + numB) / (c * testVal + d);
+                    const satisfies = op.includes('<') ? (signVal < 0) : (signVal > 0);
+
+                    let hpText = "";
+                    if (satisfies) {
+                        hpText = `HP = (${minR === numRoot && incNum ? '[' : '('}${rNumStr < rDenStr ? rNumStr : rDenStr}, ${maxR === numRoot && incNum ? rNumStr + ']' : rDenStr + ')'}`;
+                    } else {
+                        hpText = `HP = (-∞, ${minR === numRoot && incNum ? rNumStr + ']' : rDenStr + ')'}) ∪ (${maxR === numRoot && incNum ? '[' + rNumStr : '(' + rDenStr}, ∞)`;
+                    }
+
+                    hpEl.innerText = hpText;
+
+                    currentIneqState = {
+                        mode: 'rational',
+                        roots: [
+                            { val: numRoot, inclusive: incNum, name: 'Pembilang' },
+                            { val: denRoot, inclusive: false, name: 'Penyebut' }
+                        ].sort((p, q) => p.val - q.val),
+                        isBetween: satisfies,
+                        minBound: Math.min(-10, minR - 3),
+                        maxBound: Math.max(10, maxR + 3)
+                    };
+                }
+
+                renderMathInElement(stepsEl, katexOptions);
+                drawIneqCanvas();
+
+            } catch (err) {
+                document.getElementById('ineq-error-text').innerText = err.message;
+                errorBox.classList.remove('hidden');
+                stepsEl.innerHTML = '<div class="text-rose-600">Gagal menyelesaikan pertidaksamaan karena pelanggaran aturan.</div>';
+                hpEl.innerText = 'TIDAK ADA SOLUSI REAL';
+                currentIneqState = null;
+                drawIneqCanvas();
+            }
+        }
+
+        function drawIneqCanvas() {
+            const canvas = document.getElementById('ineq-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const width = canvas.parentElement.clientWidth;
+            const height = 120;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            ctx.clearRect(0, 0, width, height);
+
+            const centerY = height / 2;
+            const padding = 50;
+
+            // Main axis line
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding, centerY);
+            ctx.lineTo(width - padding, centerY);
+            ctx.stroke();
+
+            // Draw arrows at axis ends
+            drawArrow(ctx, width - padding, centerY, 0);
+            drawArrow(ctx, padding, centerY, Math.PI);
+
+            if (!currentIneqState) return;
+
+            const minB = currentIneqState.minBound;
+            const maxB = currentIneqState.maxBound;
+
+            const mapX = (val) => padding + ((val - minB) / (maxB - minB)) * (width - 2 * padding);
+
+            // Draw shaded intervals
+            ctx.fillStyle = 'rgba(249, 115, 22, 0.25)';
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 4;
+
+            if (currentIneqState.mode === 'linear') {
+                const root = currentIneqState.roots[0];
+                const rx = mapX(root.val);
+
+                if (currentIneqState.direction === 'left') {
+                    ctx.beginPath();
+                    ctx.moveTo(padding, centerY);
+                    ctx.lineTo(rx, centerY);
+                    ctx.stroke();
+                } else {
+                    ctx.beginPath();
+                    ctx.moveTo(rx, centerY);
+                    ctx.lineTo(width - padding, centerY);
+                    ctx.stroke();
+                }
+            } else if (currentIneqState.isBetween) {
+                const rx1 = mapX(currentIneqState.roots[0].val);
+                const rx2 = mapX(currentIneqState.roots[1].val);
+                ctx.beginPath();
+                ctx.moveTo(rx1, centerY);
+                ctx.lineTo(rx2, centerY);
+                ctx.stroke();
+            } else if (currentIneqState.isBetween === false) {
+                const rx1 = mapX(currentIneqState.roots[0].val);
+                const rx2 = mapX(currentIneqState.roots[1].val);
+
+                ctx.beginPath();
+                ctx.moveTo(padding, centerY);
+                ctx.lineTo(rx1, centerY);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(rx2, centerY);
+                ctx.lineTo(width - padding, centerY);
+                ctx.stroke();
+            }
+
+            // Draw root points
+            currentIneqState.roots.forEach(r => {
+                const rx = mapX(r.val);
+
+                // Tick mark
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(rx, centerY - 8);
+                ctx.lineTo(rx, centerY + 8);
+                ctx.stroke();
+
+                // Point Circle
+                ctx.beginPath();
+                ctx.arc(rx, centerY, 7, 0, Math.PI * 2);
+                if (r.inclusive) {
+                    ctx.fillStyle = '#f97316';
+                    ctx.fill();
+                    ctx.strokeStyle = '#ea580c';
+                    ctx.stroke();
+                } else {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                    ctx.strokeStyle = '#f97316';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+                }
+
+                // Label
+                ctx.fillStyle = '#1e293b';
+                ctx.font = 'bold 11px JetBrains Mono';
+                ctx.textAlign = 'center';
+                ctx.fillText(Number.isInteger(r.val) ? r.val : r.val.toFixed(2), rx, centerY + 24);
+            });
+        }
+
+        function drawArrow(ctx, x, y, angle) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(angle);
+            ctx.fillStyle = '#64748b';
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(-8, -4);
+            ctx.lineTo(-8, 4);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
+
+        /* ================= NILAI MUTLAK SIMULATOR ================= */
+        function updateMutlakSim() {
+            const c = parseFloat(document.getElementById('slider-center').value);
+            const r = parseFloat(document.getElementById('slider-radius').value);
+            const x = parseFloat(document.getElementById('slider-testx').value);
+
+            document.getElementById('val-center').innerText = c;
+            document.getElementById('val-radius').innerText = r;
+            document.getElementById('val-testx').innerText = x;
+
+            document.getElementById('mutlak-formula-preview').innerHTML = `$$|x - (${c})| \\le ${r}$$`;
+
+            const errBox = document.getElementById('mutlak-error-box');
+            if (r < 0) {
+                errBox.classList.remove('hidden');
+                document.getElementById('mutlak-error-text').innerText = "Jari-jari r tidak boleh negatif! Nilai mutlak selalu ≥ 0.";
+            } else {
+                errBox.classList.add('hidden');
+            }
+
+            const minSol = c - r;
+            const maxSol = c + r;
+            const dist = Math.abs(x - c);
+            const satisfies = dist <= r;
+
+            document.getElementById('mutlak-sol-range').innerText = `[${minSol}, ${maxSol}]`;
+            document.getElementById('mutlak-test-dist').innerText = `|${x} - (${c})| = ${dist}`;
+            document.getElementById('mutlak-test-comp').innerText = `${dist} ≤ ${r} (${satisfies ? 'BENAR' : 'SALAH'})`;
+
+            const badge = document.getElementById('testx-status-badge');
+            if (satisfies) {
+                badge.innerText = "Status: MEMENUHI PERTIDAKSAMAAN";
+                badge.className = "px-2.5 py-1 rounded-full font-bold text-[11px] bg-emerald-100 text-emerald-800 border border-emerald-300";
+            } else {
+                badge.innerText = "Status: DI LUAR HIMPUNAN PENYELESAIAN (HP)";
+                badge.className = "px-2.5 py-1 rounded-full font-bold text-[11px] bg-rose-100 text-rose-800 border border-rose-300";
+            }
+
+            renderMathInElement(document.getElementById('sec-mutlak'), katexOptions);
+            drawMutlakCanvas();
+        }
+
+        function drawMutlakCanvas() {
+            const canvas = document.getElementById('mutlak-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+
+            const width = canvas.parentElement.clientWidth;
+            const height = 140;
+            canvas.width = width * window.devicePixelRatio;
+            canvas.height = height * window.devicePixelRatio;
+            ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+            ctx.clearRect(0, 0, width, height);
+
+            const c = parseFloat(document.getElementById('slider-center').value);
+            const r = parseFloat(document.getElementById('slider-radius').value);
+            const x = parseFloat(document.getElementById('slider-testx').value);
+
+            const centerY = height / 2 + 10;
+            const padding = 60;
+            const minBound = -15;
+            const maxBound = 15;
+
+            const mapX = (val) => padding + ((val - minBound) / (maxBound - minBound)) * (width - 2 * padding);
+
+            // Garis Bilangan utama
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padding, centerY);
+            ctx.lineTo(width - padding, centerY);
+            ctx.stroke();
+
+            // Interval Solusi [c-r, c+r]
+            const cx = mapX(c);
+            const minX = mapX(c - r);
+            const maxX = mapX(c + r);
+
+            ctx.strokeStyle = '#f97316';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(minX, centerY);
+            ctx.lineTo(maxX, centerY);
+            ctx.stroke();
+
+            // Radius Bracket Arms
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 4]);
+
+            // Center to left
+            ctx.beginPath();
+            ctx.moveTo(cx, centerY - 20);
+            ctx.lineTo(minX, centerY - 20);
+            ctx.stroke();
+
+            // Center to right
+            ctx.beginPath();
+            ctx.moveTo(cx, centerY - 20);
+            ctx.lineTo(maxX, centerY - 20);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Center point c
+            ctx.beginPath();
+            ctx.arc(cx, centerY, 6, 0, Math.PI * 2);
+            ctx.fillStyle = '#0284c7';
+            ctx.fill();
+            ctx.fillStyle = '#0284c7';
+            ctx.font = 'bold 11px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Pusat c = ${c}`, cx, centerY + 22);
+
+            // Radius labels
+            ctx.fillStyle = '#64748b';
+            ctx.font = '10px JetBrains Mono';
+            ctx.fillText(`r = ${r}`, (cx + minX) / 2, centerY - 25);
+            ctx.fillText(`r = ${r}`, (cx + maxX) / 2, centerY - 25);
+
+            // Boundary points [c-r] and [c+r]
+            [minX, maxX].forEach((bx, idx) => {
+                ctx.beginPath();
+                ctx.arc(bx, centerY, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#f97316';
+                ctx.fill();
+
+                const val = idx === 0 ? (c - r) : (c + r);
+                ctx.fillStyle = '#334155';
+                ctx.font = '10px JetBrains Mono';
+                ctx.fillText(val, bx, centerY + 22);
+            });
+
+            // Test point x
+            const testXPos = mapX(x);
+            ctx.beginPath();
+            ctx.arc(testXPos, centerY - 2, 8, 0, Math.PI * 2);
+            const satisfies = Math.abs(x - c) <= r;
+            ctx.fillStyle = satisfies ? '#10b981' : '#f43f5e';
+            ctx.fill();
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            ctx.fillStyle = satisfies ? '#059669' : '#e11d48';
+            ctx.font = 'bold 11px JetBrains Mono';
+            ctx.fillText(`x = ${x}`, testXPos, centerY - 15);
+        }
+
+        /* ================= KUIS INTERAKTIF DATA ================= */
+        const quizData = [
+            {
+                id: 1,
+                question: "Manakah dari pernyataan himpunan bilangan berikut yang <strong class='font-bold text-orange-600'>BENAR</strong>?",
+                options: [
+                    "Setiap bilangan rasional adalah bilangan asli.",
+                    "$\\sqrt{2}$ termasuk dalam himpunan bilangan rasional $\\mathbb{Q}$.",
+                    "Semua bilangan cacah $\\mathbb{W}$ adalah bagian dari bilangan bulat $\\mathbb{Z}$.",
+                    "Pembagian dengan $0$ menghasilkan bilangan rasional."
+                ],
+                correct: 2,
+                explanation: "Himpunan bilangan cacah $\\mathbb{W} = \\{0, 1, 2, ...\\}$ seluruhnya terkandung di dalam himpunan bilangan bulat $\\mathbb{Z} = \\{..., -1, 0, 1, ...\\}$."
+            },
+            {
+                id: 2,
+                question: "Selesaikan pertidaksamaan $-3x + 6 \\le 12$. Manakah HP yang tepat?",
+                options: [
+                    "$x \\le -2$",
+                    "$x \\ge -2$",
+                    "$x \\ge 2$",
+                    "$x \\le 2$"
+                ],
+                correct: 1,
+                explanation: "$-3x \\le 12 - 6 \\implies -3x \\le 6$. Karena dibagi $-3$ (bilangan negatif), tanda dibalik menjadi $x \\ge -2$."
+            },
+            {
+                id: 3,
+                question: "Mengapa titik kritis penyebut pada pertidaksamaan rasional $\\frac{x-1}{x-3} \\le 0$ selalu berupa interval terbuka ($x \\neq 3$)?",
+                options: [
+                    "Karena penyebut tidak boleh bernilai nol ($0$), sebab pembagian dengan nol tidak terdefinisi.",
+                    "Karena nilai penyebut selalu positif.",
+                    "Karena tanda pertidaksamaan adalah $\\le$.",
+                    "Aturan tersebut hanya opsional."
+                ],
+                correct: 0,
+                explanation: "Dalam matematika real, pembagian dengan 0 dilarang mutlak. Oleh sebab itu, $x-3 \\neq 0 \\implies x \\neq 3$."
+            },
+            {
+                id: 4,
+                question: "Secara geometris, pertidaksamaan $|x - 5| \\le 2$ memiliki arti:",
+                options: [
+                    "Jarak antara $x$ dan $0$ kurang dari 2.",
+                    "Jarak antara $x$ dan titik pusat $5$ tidak melebihi $2$, yaitu interval $[3, 7]$.",
+                    "Jarak antara $x$ dan $2$ adalah $5$.",
+                    "Himpunan kosong karena ada tanda mutlak."
+                ],
+                correct: 1,
+                explanation: "$|x - 5| \\le 2 \\iff -2 \\le x - 5 \\le 2 \\iff 3 \\le x \\le 7$. Jarak $x$ dari $5$ maksimal $2$ unit."
+            }
+        ];
+
+        function initQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                let optionsHTML = '';
+                q.options.forEach((opt, oIdx) => {
+                    optionsHTML += `
+                        <button onclick="checkAnswer(${q.id}, ${oIdx})" id="q-${q.id}-opt-${oIdx}" class="w-full text-left p-3 rounded-xl border border-slate-200 bg-slate-50 hover:bg-orange-50 hover:border-orange-300 transition-all text-xs font-medium flex items-center gap-2 text-slate-800">
+                            <span class="w-5 h-5 rounded-full border border-orange-300 flex items-center justify-center text-[10px] font-bold text-orange-700 bg-white">${String.fromCharCode(65 + oIdx)}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-white/90 p-5 rounded-2xl border border-orange-200/80 shadow-sm space-y-4 flex flex-col justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-orange-600 mb-1">Soal ${idx + 1} dari ${quizData.length}</div>
+                            <h3 class="font-bold text-slate-900 text-sm mb-3">${q.question}</h3>
+                            <div class="space-y-2">
+                                ${optionsHTML}
+                            </div>
+                        </div>
+                        <div id="q-${q.id}-exp" class="hidden p-3 rounded-xl text-xs space-y-1"></div>
+                    </div>
+                `;
+            });
+
+            renderMathInElement(container, katexOptions);
+        }
+
+        function checkAnswer(qId, selectedIdx) {
+            if (answeredQuestions.has(qId)) return;
+            answeredQuestions.add(qId);
+
+            const q = quizData.find(item => item.id === qId);
+            const expBox = document.getElementById(`q-${qId}-exp`);
+
+            if (selectedIdx === q.correct) {
+                quizScore++;
+                document.getElementById(`q-${qId}-opt-${selectedIdx}`).classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+                expBox.className = "p-3 rounded-xl text-xs bg-emerald-50 border border-emerald-300 text-emerald-900";
+                expBox.innerHTML = `<strong>Jawaban Benar! 🎉</strong><p class="mt-1">${q.explanation}</p>`;
+            } else {
+                document.getElementById(`q-${qId}-opt-${selectedIdx}`).classList.add('bg-rose-100', 'border-rose-400', 'text-rose-900');
+                document.getElementById(`q-${qId}-opt-${q.correct}`).classList.add('bg-emerald-100', 'border-emerald-400', 'text-emerald-900');
+                expBox.className = "p-3 rounded-xl text-xs bg-rose-50 border border-rose-300 text-rose-900";
+                expBox.innerHTML = `<strong>Kurang Tepat.</strong><p class="mt-1">${q.explanation}</p>`;
+            }
+
+            expBox.classList.remove('hidden');
+            document.getElementById('quiz-score').innerText = quizScore;
+            renderMathInElement(expBox, katexOptions);
+        }
+    </script>
+</body>
+</html>

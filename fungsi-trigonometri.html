@@ -1,0 +1,1620 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-900 text-slate-100">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Interaktif Fungsi Trigonometri - Kalkulus UPI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX CSS & JS for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .katex-display {
+            margin: 0.5em 0 !important;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 2px 0;
+        }
+        canvas {
+            touch-action: none;
+        }
+    </style>
+</head>
+<body class="h-full flex flex-col font-sans antialiased bg-slate-950 text-slate-100 overflow-hidden">
+
+    <!-- Top Header -->
+    <header class="bg-slate-900/90 border-b border-slate-800 px-4 py-2.5 flex items-center justify-between shrink-0 z-20">
+        <div class="flex items-center space-x-3">
+            <div class="bg-indigo-600 text-white p-2 rounded-lg font-bold flex items-center justify-center w-10 h-10 shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid font-mono text-xl">&theta;</i>
+            </div>
+            <div>
+                <h1 class="text-base md:text-lg font-bold text-white tracking-tight flex items-center gap-2">
+                    Fungsi Trigonometri 
+                    <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-medium">Kalkulus</span>
+                </h1>
+                <p class="text-xs text-slate-400 hidden sm:block">S1 Pendidikan Ilmu Komputer &bull; Universitas Pendidikan Indonesia</p>
+            </div>
+        </div>
+        <div class="flex items-center space-x-4 text-xs md:text-sm">
+            <div class="hidden md:flex items-center space-x-2 text-slate-300 bg-slate-800/80 px-3 py-1.5 rounded-lg border border-slate-700">
+                <i class="fa-solid fa-chalkboard-user text-indigo-400"></i>
+                <span>Dosen: <strong class="text-slate-100">Enjun Junaeti, M.Si.</strong></span>
+            </div>
+            <div id="overallScoreBadge" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-lg flex items-center gap-2">
+                <i class="fa-solid fa-trophy text-amber-400"></i>
+                <span class="text-xs text-slate-400">Progres Kuis:</span>
+                <span id="overallScoreText" class="font-bold text-amber-300">0 / 30</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <div class="flex-1 flex overflow-hidden">
+        
+        <!-- Sidebar Navigation (Left Panel) -->
+        <aside class="w-72 md:w-80 bg-slate-900 border-r border-slate-800 flex flex-col shrink-0 overflow-y-auto">
+            <div class="p-4 border-b border-slate-800/80">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1">Daftar Modul Pembelajaran</h2>
+                <p class="text-xs text-slate-500">Pilih topik untuk memulai eksplorasi interaktif</p>
+            </div>
+
+            <nav class="p-3 space-y-1.5 flex-1" id="moduleNav">
+                <!-- Module 1 -->
+                <button onclick="switchModule(1)" id="nav-mod-1" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 bg-indigo-600/20 border border-indigo-500/40 text-white shadow-sm">
+                    <div class="p-2 rounded-lg bg-indigo-600/30 text-indigo-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-compass text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-indigo-300 uppercase tracking-wider">Modul 1</span>
+                            <span id="badge-quiz-1" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Pengukuran Sudut</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Derajat, Radian & Putaran</p>
+                    </div>
+                </button>
+
+                <!-- Module 2 -->
+                <button onclick="switchModule(2)" id="nav-mod-2" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <div class="p-2 rounded-lg bg-slate-800 text-slate-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-circle-dot text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modul 2</span>
+                            <span id="badge-quiz-2" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Fungsi & Lingkaran Satuan</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Rasio, Koordinat & Sudut Istimewa</p>
+                    </div>
+                </button>
+
+                <!-- Module 3 -->
+                <button onclick="switchModule(3)" id="nav-mod-3" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <div class="p-2 rounded-lg bg-slate-800 text-slate-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-equals text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modul 3</span>
+                            <span id="badge-quiz-3" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Identitas Trigonometri</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Pythagoras & Sudut Rangkap</p>
+                    </div>
+                </button>
+
+                <!-- Module 4 -->
+                <button onclick="switchModule(4)" id="nav-mod-4" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <div class="p-2 rounded-lg bg-slate-800 text-slate-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-calculator text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modul 4</span>
+                            <span id="badge-quiz-4" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Persamaan & Pertidaksamaan</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Solusi Periodik & Solusi Grafik</p>
+                    </div>
+                </button>
+
+                <!-- Module 5 -->
+                <button onclick="switchModule(5)" id="nav-mod-5" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <div class="p-2 rounded-lg bg-slate-800 text-slate-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-chart-line text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modul 5</span>
+                            <span id="badge-quiz-5" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Grafik Fungsi & Gelombang</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Amplitudo, Periode & Superposisi</p>
+                    </div>
+                </button>
+
+                <!-- Module 6 -->
+                <button onclick="switchModule(6)" id="nav-mod-6" class="w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200">
+                    <div class="p-2 rounded-lg bg-slate-800 text-slate-400 mt-0.5 shrink-0">
+                        <i class="fa-solid fa-draw-polygon text-lg"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modul 6</span>
+                            <span id="badge-quiz-6" class="text-[10px] bg-slate-800 text-slate-400 px-1.5 py-0.5 rounded">0/5</span>
+                        </div>
+                        <h3 class="text-sm font-medium truncate">Aturan Segitiga & Geometri</h3>
+                        <p class="text-xs text-slate-400 truncate mt-0.5">Sinus, Kosinus & Triangulasi CS</p>
+                    </div>
+                </button>
+            </nav>
+
+            <!-- Computer Science Context Card -->
+            <div class="p-3 m-3 bg-slate-950/80 rounded-xl border border-slate-800 text-xs">
+                <div class="flex items-center space-x-2 text-indigo-400 font-semibold mb-1">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Info Kurikulum CS UPI</span>
+                </div>
+                <p class="text-slate-400 leading-relaxed">
+                    Mata kuliah Kalkulus memberikan landasan matematika dasar untuk Grafika Komputer, Kecerdasan Buatan (AI), Pengolahan Sinyal Digital, dan Pemrosesan Game Engine.
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col overflow-y-auto bg-slate-950" id="mainContent">
+            
+            <!-- Dynamic Module Title & Subtabs Bar -->
+            <div class="bg-slate-900/60 border-b border-slate-800 p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 sticky top-0 backdrop-blur-md z-10">
+                <div>
+                    <span id="modCategoryTag" class="text-xs font-semibold text-indigo-400 uppercase tracking-wider">MODUL 1 &bull; PENGUKURAN SUDUT</span>
+                    <h2 id="modTitleText" class="text-xl font-bold text-white">Konversi Derajat, Radian, dan Putaran</h2>
+                </div>
+
+                <!-- Subtabs selector -->
+                <div class="flex bg-slate-950 p-1 rounded-xl border border-slate-800 shrink-0 text-xs font-medium">
+                    <button onclick="switchTab('visual')" id="tabBtn-visual" class="px-3.5 py-1.5 rounded-lg text-white bg-indigo-600 transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye"></i> Visualisasi & Eksplorasi
+                    </button>
+                    <button onclick="switchTab('solver')" id="tabBtn-solver" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Pemecah Masalah
+                    </button>
+                    <button onclick="switchTab('theory')" id="tabBtn-theory" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-book"></i> Teori & CS Context
+                    </button>
+                    <button onclick="switchTab('quiz')" id="tabBtn-quiz" class="px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-list-check"></i> Kuis (5 Soal)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Body Content Container -->
+            <div class="p-4 md:p-6 space-y-6 flex-1" id="moduleContainer"></div>
+        </main>
+    </div>
+
+    <script>
+        // Global State
+        let currentModule = 1;
+        let currentTab = 'visual';
+        let quizScores = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+        let quizAnswers = { 1: {}, 2: {}, 3: {}, 4: {}, 5: {}, 6: {} };
+
+        // Module Interactive States
+        let mod1AngleDeg = 45;
+        let mod2AngleDeg = 60;
+        let mod3Theta = 30;
+        let mod3SelectedIdentity = 'pythagoras';
+        let mod4EqType = 'sin';
+        let mod4Value = 0.5;
+        let mod5A = 1.0;
+        let mod5B = 1.0;
+        let mod5C = 0.0;
+        let mod5D = 0.0;
+        let mod5Mode = 'single';
+        let mod6SideA = 6.0;
+        let mod6SideB = 8.0;
+        let mod6AngleC = 60.0;
+
+        const moduleMeta = {
+            1: {
+                tag: "MODUL 1 • PENGUKURAN SUDUT",
+                title: "Konversi Derajat, Radian, dan Putaran",
+                csContext: "Dalam pemrograman komputer (C, C++, Python, Java, JavaScript), fungsi pustaka matematika seperti Math.sin(x) HANYA menerima input dalam RADIAN. Konversi Derajat ke Radian sangat krusial untuk grafik 2D/3D pada OpenGL/DirectX, matriks rotasi, dan kalkulasi agen AI.",
+                theoryHtml: `
+                    <p class="text-sm leading-relaxed mb-3">
+                        Sudut diukur dalam Derajat ($^{\\circ}$), Radian ($\text{rad}$), dan Putaran. Satu putaran = $360^{\\circ} = 2\\pi \\text{ rad}$.
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-2 font-mono">
+                        <p class="text-indigo-300">Hubungan Utama:</p>
+                        <p>1 Putaran = 360° = 2π rad ≈ 6.28318 rad</p>
+                        <p>1 rad = 180°/π ≈ 57.2958°</p>
+                        <p>1° = π/180 rad ≈ 0.01745 rad</p>
+                    </div>
+                `
+            },
+            2: {
+                tag: "MODUL 2 • FUNGSI & LINGKARAN SATUAN",
+                title: "Rasio Segitiga Siku-siku, Koordinat & Sudut Istimewa",
+                csContext: "Fungsi trigonometri dasar merupakan fondasi dari Koordinat Polar $(r, \\theta)$ yang sering dikonversi ke Koordinat Kartesius $(x, y)$ dalam algoritma pemrosesan gambar, pergerakan karakter AI, sistem radar, dan Raycasting.",
+                theoryHtml: `
+                    <p class="text-sm leading-relaxed mb-3">
+                        Pada lingkaran satuan ($r = 1$), titik $(x, y)$ pada keliling lingkaran yang dibentuk oleh sudut $\\theta$ didefinisikan secara langsung oleh:
+                    </p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-2">
+                        <p>$$\\cos\\theta = x, \\quad \\sin\\theta = y, \\quad \\tan\\theta = \\frac{y}{x} \\quad (x \\neq 0)$$</p>
+                    </div>
+                `
+            },
+            3: {
+                tag: "MODUL 3 • IDENTITAS TRIGONOMETRI",
+                title: "Rumus-rumus Identitas & Penyederhanaan",
+                csContext: "Penyederhanaan ekspresi menggunakan Identitas Trigonometri memungkinkan pengkodean GPU Shader Code (HLSL/GLSL) yang jauh lebih responsif dan efisien.",
+                theoryHtml: `
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-2">
+                        <p><strong>Identitas Pythagoras:</strong> $$\\sin^2\\theta + \\cos^2\\theta = 1, \\quad 1 + \\tan^2\\theta = \\sec^2\\theta$$</p>
+                        <p><strong>Sudut Rangkap:</strong> $$\\sin(2\\theta) = 2\\sin\\theta\\cos\\theta, \\quad \\cos(2\\theta) = \\cos^2\\theta - \\sin^2\\theta$$</p>
+                    </div>
+                `
+            },
+            4: {
+                tag: "MODUL 4 • PERSAMAAN & PERTIDAKSAMAAN",
+                title: "Penyelesaian Persamaan & Pertidaksamaan Trigonometri",
+                csContext: "Pertidaksamaan trigonometri digunakan untuk menentukan Field-of-View (FOV) panca indera agen AI dan Cone Collision Detection.",
+                theoryHtml: `
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-2">
+                        <p>$$\\sin(x) = \\sin(\\alpha) \\implies x = \\alpha + k \\cdot 360^{\\circ} \\quad \\text{atau} \\quad x = (180^{\\circ} - \\alpha) + k \\cdot 360^{\\circ}$$</p>
+                        <p>$$\\cos(x) = \\cos(\\alpha) \\implies x = \\pm \\alpha + k \\cdot 360^{\\circ}$$</p>
+                    </div>
+                `
+            },
+            5: {
+                tag: "MODUL 5 • GRAFIK FUNGSI & GELOMBANG",
+                title: "Amplitudo, Periode, Pergeseran Fase & Superposisi",
+                csContext: "Grafik sinusoide digunakan dalam Digital Signal Processing (DSP) untuk analisis Audio, Pemrosesan Gambar (Transformasi Fourier), dan animasi air laut.",
+                theoryHtml: `
+                    <p class="text-sm leading-relaxed mb-3">Fungsi gelombang: $y = A \\sin(Bx + C) + D$.</p>
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-1">
+                        <p>&bull; <strong>Amplitudo:</strong> $|A|$</p>
+                        <p>&bull; <strong>Periode:</strong> $T = \\frac{2\\pi}{|B|}$</p>
+                        <p>&bull; <strong>Pergeseran Fase:</strong> $-\\frac{C}{B}$</p>
+                        <p>&bull; <strong>Pergeseran Vertikal:</strong> $D$</p>
+                    </div>
+                `
+            },
+            6: {
+                tag: "MODUL 6 • ATURAN SEGITIGA & APLIKASI",
+                title: "Aturan Sinus, Kosinus, Luas & Triangulasi Geometri",
+                csContext: "Triangulasi digunakan dalam navigasi GPS, rekontruksi objek 3D Mesh, serta pemetaan node pada Wireless Sensor Networks.",
+                theoryHtml: `
+                    <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 text-sm space-y-2">
+                        <p><strong>Aturan Sinus:</strong> $$\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}$$</p>
+                        <p><strong>Aturan Kosinus:</strong> $$c^2 = a^2 + b^2 - 2ab \\cos C$$</p>
+                        <p><strong>Luas Segitiga:</strong> $$L = \\frac{1}{2} ab \\sin C$$</p>
+                    </div>
+                `
+            }
+        };
+
+        const quizData = {
+            1: [
+                { q: "Konversikan $120^{\\circ}$ ke radian.", opts: ["$\\frac{\\pi}{3}$ rad", "$\\frac{2\\pi}{3}$ rad", "$\\frac{3\\pi}{4}$ rad", "$\\frac{5\\pi}{6}$ rad"], ans: 1, exp: "$120^{\\circ} = 120 \\times \\frac{\\pi}{180} = \\frac{2\\pi}{3}$ rad." },
+                { q: "Berapa derajatkah $\\frac{7\\pi}{4}$ radian?", opts: ["$225^{\\circ}$", "$270^{\\circ}$", "$315^{\\circ}$", "$330^{\\circ}$"], ans: 2, exp: "$\\frac{7}{4} \\times 180^{\\circ} = 315^{\\circ}$." },
+                { q: "Roda berputar $3.5$ putaran. Berapa radian totalnya?", opts: ["$3.5\\pi$", "$5.0\\pi$", "$7.0\\pi$", "$14.0\\pi$"], ans: 2, exp: "$3.5 \\times 2\\pi = 7\\pi \\text{ rad}$." },
+                { q: "Di C/C++, memanggil `sin(90)` berarti:", opts: ["Sudut 90 derajat", "Sudut 90 radian", "Error Syntax", "Undefined"], ans: 1, exp: "Pustaka C/C++ membaca parameter fungsi trigonometri dalam radian." },
+                { q: "Manakah konversi yang BENAR?", opts: ["$90^{\\circ} = \\pi$", "$180^{\\circ} = 2\\pi$", "$270^{\\circ} = \\frac{3\\pi}{2}$", "$360^{\\circ} = \\pi$"], ans: 2, exp: "$270^{\\circ} = \\frac{3\\pi}{2}$ rad." }
+            ],
+            2: [
+                { q: "Jika $\\theta = 210^{\\circ}$, berapa nilai $\\cos(210^{\\circ})$?", opts: ["Kuadran II, $-\\frac{1}{2}$", "Kuadran III, $-\\frac{\\sqrt{3}}{2}$", "Kuadran III, $\\frac{1}{2}$", "Kuadran IV, $-\\frac{\\sqrt{3}}{2}$"], ans: 1, exp: "$210^{\\circ}$ berada di Kuadran III. $\\cos(210^{\\circ}) = -\\frac{\\sqrt{3}}{2}$." },
+                { q: "Nilai $\\tan(300^{\\circ})$ adalah:", opts: ["$\\sqrt{3}$", "$-\\sqrt{3}$", "$-\\frac{1}{\\sqrt{3}}$", "$\\frac{1}{\\sqrt{3}}$"], ans: 1, exp: "$\\tan(360^{\\circ}-60^{\\circ}) = -\\tan 60^{\\circ} = -\\sqrt{3}$." },
+                { q: "Fungsi yang UNDEFINED pada $90^{\\circ}$ adalah:", opts: ["$$\\sin\\theta$$", "$$\\cos\\theta$$", "$$\\tan\\theta$$", "$$\\csc\\theta$$"], ans: 2, exp: "$\\tan(90^{\\circ}) = 1/0$ (tidak terdefinisi)." },
+                { q: "Posisi $(x, y)$ untuk $r = 10$ dan $\\theta = 135^{\\circ}$:", opts: ["$(-5\\sqrt{2}, 5\\sqrt{2})$", "$(5\\sqrt{2}, -5\\sqrt{2})$", "$(-5, 5)$", "$(5, 5\\sqrt{2})$"], ans: 0, exp: "$x = 10 \\cos(135^{\\circ}) = -5\\sqrt{2}$, $y = 10 \\sin(135^{\\circ}) = 5\\sqrt{2}$." },
+                { q: "Di Kuadran II, fungsi mana yang bernilai POSITIF?", opts: ["Cos & Sec", "Tan & Cot", "Sin & Csc", "Semua"], ans: 2, exp: "Di Kuadran II, nilai $y > 0$, sehingga $\\sin$ dan $\\csc$ positif." }
+            ],
+            3: [
+                { q: "Sederhanakan $\\frac{1 - \\cos^2\\theta}{\\sin\\theta}$", opts: ["$$\\cos\\theta$$", "$$\\sin\\theta$$", "$$\\tan\\theta$$", "$$1$$"], ans: 1, exp: "$\\frac{\\sin^2\\theta}{\\sin\\theta} = \\sin\\theta$." },
+                { q: "Manakah yang ekuivalen dengan $\\cos(2\\theta)$?", opts: ["$$\\cos^2\\theta + \\sin^2\\theta$$", "$$2\\cos^2\\theta - 1$$", "$$1 + 2\\sin^2\\theta$$", "$$2\\sin\\theta\\cos\\theta$$"], ans: 1, exp: "$\\cos(2\\theta) = 2\\cos^2\\theta - 1$." },
+                { q: "Berapakah nilai dari $\\cos(75^{\\circ})$?", opts: ["$$\\frac{\\sqrt{6} - \\sqrt{2}}{4}$$", "$$\\frac{\\sqrt{6} + \\sqrt{2}}{4}$$", "$$\\frac{\\sqrt{3} - 1}{2}$$", "$$\\frac{\\sqrt{2} - \\sqrt{6}}{4}$$"], ans: 0, exp: "$\\cos(45^{\\circ}+30^{\\circ}) = \\frac{\\sqrt{6}-\\sqrt{2}}{4}$." },
+                { q: "Hasil dari $\\tan^2\\theta \\cdot \\cos^2\\theta + \\cos^2\\theta$:", opts: ["$$0$$", "$$1$$", "$$\\sec^2\\theta$$", "$$\\tan^2\\theta$$"], ans: 1, exp: "$\\sin^2\\theta + \\cos^2\\theta = 1$." },
+                { q: "Mengapa penggantian $\\tan(x)$ menjadi $\\frac{\\sin(x)}{\\cos(x)}$ penting di Shader?", opts: ["Menghindari division by zero", "GPU tidak bisa trig", "Mengubah warna layar", "Hanya di CPU"], ans: 0, exp: "Mencegah error runtime akibat pembagian dengan nol." }
+            ],
+            4: [
+                { q: "Solusi $\\sin(x) = 0.5$ pada $[0, 360^{\\circ}]$:", opts: ["$$\\{30^{\\circ}, 60^{\\circ}\\}$$", "$$\\{30^{\\circ}, 150^{\\circ}\\}$$", "$$\\{30^{\\circ}, 210^{\\circ}\\}$$", "$$\\{150^{\\circ}, 330^{\\circ}\\}$$"], ans: 1, exp: "$x = 30^{\\circ}$ dan $x = 180^{\\circ}-30^{\\circ} = 150^{\\circ}$." },
+                { q: "Jumlah solusi real dari $\\cos(x) = 2.5$:", opts: ["0", "1", "2", "Tak hingga"], ans: 0, exp: "Range $\\cos(x)$ hanya $[-1, 1]$." },
+                { q: "Solusi $\\tan(x) = 1$ pada $[0, 2\\pi]$:", opts: ["$$\\frac{\\pi}{4}, \\frac{3\\pi}{4}$$", "$$\\frac{\\pi}{4}, \\frac{5\\pi}{4}$$", "$$\\frac{3\\pi}{4}, \\frac{7\\pi}{4}$$", "$$\\frac{\\pi}{2}, \\frac{3\\pi}{2}$$"], ans: 1, exp: "Kuadran I ($\\pi/4$) dan III ($5\\pi/4$)." },
+                { q: "Interval solusi $\\sin(x) > 0$ pada $[0, 360^{\\circ}]$:", opts: ["$$0^{\\circ} < x < 180^{\\circ}$$", "$$90^{\\circ} < x < 270^{\\circ}$$", "$$180^{\\circ} < x < 360^{\\circ}$$", "$$0^{\\circ} < x < 360^{\\circ}$$"], ans: 0, exp: "Sinus positif di Kuadran I dan II." },
+                { q: "Batas FOV AI jika $\\cos(\\theta) \\ge 0.707$:", opts: ["$$\\theta \\le 30^{\\circ}$$", "$$\\theta \\le 45^{\\circ}$$", "$$\\theta \\le 60^{\\circ}$$", "$$\\theta \\le 90^{\\circ}$$"], ans: 1, exp: "$\\cos(45^{\\circ}) \\approx 0.7071$." }
+            ],
+            5: [
+                { q: "Amplitudo & Periode dari $y = 4 \\sin(3x - \\pi) + 2$:", opts: ["$A=4, T=\\frac{2\\pi}{3}$", "$A=4, T=3\\pi$", "$A=2, T=\\frac{\\pi}{3}$", "$A=8, T=\\frac{2\\pi}{3}$"], ans: 0, exp: "$|A| = 4, T = 2\\pi/3$." },
+                { q: "Pergeseran fase $y = \\cos(2x + \\pi)$:", opts: ["Kanan $\\pi$", "Kiri $\\frac{\\pi}{2}$", "Kanan $\\frac{\\pi}{2}$", "Kiri $\\pi$"], ans: 1, exp: "Shift = $-\\pi/2$ (ke kiri)." },
+                { q: "Penggabungan dua gelombang audio dinamakan:", opts: ["Superposisi Gelombang", "Refraksi", "Kuantisasi", "Interpolasi"], ans: 0, exp: "Prinsip superposisi penjumlahan gelombang." },
+                { q: "Grafik $y = -2\\cos(x)$ dibanding $y = \\cos(x)$:", opts: ["Dicerminkan sumbu-x & amplitudo 2", "Digeser ke atas 2", "Digeser kiri 2", "Diperkecil half"], ans: 0, exp: "Inversi sumbu-x dan perbesaran amplitudo." },
+                { q: "Variabel $t$ pada $y = A \\sin(kx - \\omega t)$ menyatakan:", opts: ["Amplitudo", "Waktu (Time step)", "Frekuensi ruang", "Panjang gelombang"], ans: 1, exp: "$t$ merepresentasikan waktu kontinu." }
+            ],
+            6: [
+                { q: "Luas segitiga $a=8, b=10, C=30^{\\circ}$:", opts: ["$20\\text{ cm}^2$", "$40\\text{ cm}^2$", "$20\\sqrt{3}\\text{ cm}^2$", "$40\\sqrt{3}\\text{ cm}^2$"], ans: 0, exp: "$L = \\frac{1}{2}(8)(10)\\sin(30^{\\circ}) = 20$." },
+                { q: "Sudut $B$ jika $a=6, b=6\\sqrt{3}, A=30^{\\circ}$:", opts: ["$30^{\\circ}$", "$45^{\\circ}$", "$60^{\\circ}$", "$90^{\\circ}$"], ans: 2, exp: "$\\sin B = \\frac{b \\sin A}{a} = \\frac{\\sqrt{3}}{2} \\implies B = 60^{\\circ}$." },
+                { q: "Nilai $\\cos C$ jika $a=3, b=5, c=7$:", opts: ["$\\frac{1}{2}$", "$-\\frac{1}{2}$", "$\\frac{\\sqrt{3}}{2}$", "$-\\frac{\\sqrt{3}}{2}$"], ans: 1, exp: "$\\cos C = \\frac{9+25-49}{30} = -\\frac{1}{2}$." },
+                { q: "Aturan Kosinus wajib dipakai pada kasus:", opts: ["SSS atau SAS", "AAS", "Segitiga siku-siku saja", "Keliling genap"], ans: 0, exp: "Ideal untuk Side-Side-Side atau Side-Angle-Side." },
+                { q: "Apakah $a=4, b=5, c=10$ membentuk segitiga valid?", opts: ["Ya, tumpul", "Ya, lancip", "Tidak, melanggar pertidaksamaan segitiga", "Ya, siku-siku"], ans: 2, exp: "$4 + 5 = 9 < 10$ (tidak memenuhi $a+b>c$)." }
+            ]
+        };
+
+        function switchModule(modId) {
+            currentModule = modId;
+            currentTab = 'visual';
+            
+            for (let i = 1; i <= 6; i++) {
+                const navBtn = document.getElementById(`nav-mod-${i}`);
+                if (navBtn) {
+                    navBtn.className = (i === modId) 
+                        ? "w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 bg-indigo-600/20 border border-indigo-500/40 text-white shadow-sm"
+                        : "w-full text-left p-3 rounded-xl transition-all duration-200 flex items-start space-x-3 text-slate-400 hover:bg-slate-800/60 hover:text-slate-200";
+                }
+            }
+
+            document.getElementById('modCategoryTag').innerText = moduleMeta[modId].tag;
+            document.getElementById('modTitleText').innerText = moduleMeta[modId].title;
+            renderModuleView();
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            ['visual', 'solver', 'theory', 'quiz'].forEach(t => {
+                const btn = document.getElementById(`tabBtn-${t}`);
+                if (btn) {
+                    btn.className = (t === tabId)
+                        ? "px-3.5 py-1.5 rounded-lg text-white bg-indigo-600 transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/30"
+                        : "px-3.5 py-1.5 rounded-lg text-slate-400 hover:text-white transition-all flex items-center gap-1.5";
+                }
+            });
+            renderModuleView();
+        }
+
+        function triggerMathRender() {
+            setTimeout(() => {
+                if (window.renderMathInElement) {
+                    renderMathInElement(document.getElementById('moduleContainer'), {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            }, 50);
+        }
+
+        function renderModuleView() {
+            const container = document.getElementById('moduleContainer');
+            container.innerHTML = '';
+
+            if (currentTab === 'theory') renderTheoryView(container);
+            else if (currentTab === 'quiz') renderQuizView(container);
+            else if (currentTab === 'visual') renderVisualView(container);
+            else if (currentTab === 'solver') renderSolverView(container);
+
+            triggerMathRender();
+        }
+
+        function renderTheoryView(container) {
+            const meta = moduleMeta[currentModule];
+            container.innerHTML = `
+                <div class="space-y-6 max-w-4xl mx-auto">
+                    <div class="bg-indigo-950/40 border border-indigo-500/30 rounded-2xl p-5 relative overflow-hidden shadow-xl">
+                        <div class="flex items-center space-x-3 text-indigo-400 font-bold text-base mb-2">
+                            <i class="fa-solid fa-laptop-code text-lg"></i>
+                            <span>Konteks Ilmu Komputer & Rekayasa Perangkat Lunak</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed relative z-10">${meta.csContext}</p>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-indigo-400"></i> Ringkasan Konsep Matematika
+                        </h3>
+                        <div class="text-slate-300">${meta.theoryHtml}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderVisualView(container) {
+            if (currentModule === 1) renderVisualMod1(container);
+            else if (currentModule === 2) renderVisualMod2(container);
+            else if (currentModule === 3) renderVisualMod3(container);
+            else if (currentModule === 4) renderVisualMod4(container);
+            else if (currentModule === 5) renderVisualMod5(container);
+            else if (currentModule === 6) renderVisualMod6(container);
+        }
+
+        /* --- PERBAIKAN MODUL 1 --- */
+        function renderVisualMod1(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-5">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-indigo-400"></i> Kontrol Angle Interactive
+                        </h3>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-300 mb-2">
+                                <span>Besar Sudut (Derajat)</span>
+                                <span id="m1-slider-val" class="font-mono text-indigo-400 font-bold text-sm">${mod1AngleDeg}°</span>
+                            </div>
+                            <input type="range" min="-720" max="720" value="${mod1AngleDeg}" step="1" 
+                                oninput="mod1AngleDeg = parseFloat(this.value); renderVisualMod1Canvas(); updateMod1Readouts();"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 mb-1.5 block">Preset Sudut Populer:</label>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button onclick="setMod1Angle(30)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">30°</button>
+                                <button onclick="setMod1Angle(45)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">45°</button>
+                                <button onclick="setMod1Angle(90)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">90°</button>
+                                <button onclick="setMod1Angle(180)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">180°</button>
+                                <button onclick="setMod1Angle(270)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">270°</button>
+                                <button onclick="setMod1Angle(360)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">360°</button>
+                                <button onclick="setMod1Angle(-90)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">-90°</button>
+                                <button onclick="setMod1Angle(540)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-xs transition">540°</button>
+                            </div>
+                        </div>
+                        <div class="space-y-2 pt-2 border-t border-slate-800">
+                            <h4 class="text-xs font-semibold uppercase text-slate-400">Hasil Konversi Real-Time:</h4>
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Derajat ($^{\circ}$)</span>
+                                <span id="m1-deg-out" class="font-mono text-sm text-indigo-300 font-bold">${mod1AngleDeg}°</span>
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Radian ($\text{rad}$)</span>
+                                <span id="m1-rad-out" class="font-mono text-sm text-emerald-400 font-bold"></span>
+                            </div>
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center">
+                                <span class="text-xs text-slate-400">Putaran (Revolutions)</span>
+                                <span id="m1-rev-out" class="font-mono text-sm text-amber-400 font-bold"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod1Canvas" width="380" height="340" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+            updateMod1Readouts();
+            setTimeout(renderVisualMod1Canvas, 20);
+        }
+
+        function setMod1Angle(val) {
+            mod1AngleDeg = val;
+            const slider = document.querySelector('input[type="range"]');
+            if (slider) slider.value = val;
+            renderVisualMod1Canvas();
+            updateMod1Readouts();
+        }
+
+        function updateMod1Readouts() {
+            const rad = (mod1AngleDeg * Math.PI / 180).toFixed(4);
+            const rev = (mod1AngleDeg / 360).toFixed(4);
+            const piFrac = (mod1AngleDeg / 180).toFixed(2);
+            
+            const sVal = document.getElementById('m1-slider-val');
+            const dOut = document.getElementById('m1-deg-out');
+            const rOut = document.getElementById('m1-rad-out');
+            const rvOut = document.getElementById('m1-rev-out');
+
+            if (sVal) sVal.innerText = `${mod1AngleDeg}°`;
+            if (dOut) dOut.innerText = `${mod1AngleDeg}°`;
+            if (rOut) rOut.innerText = `${rad} rad (${piFrac}π)`;
+            if (rvOut) rvOut.innerText = `${rev} putaran`;
+        }
+
+        function renderVisualMod1Canvas() {
+            const canvas = document.getElementById('mod1Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = 120;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy);
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const radAngle = mod1AngleDeg * Math.PI / 180;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, 0, -radAngle, mod1AngleDeg < 0);
+            ctx.fillStyle = 'rgba(16, 185, 129, 0.15)';
+            ctx.fill();
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius * 0.4, 0, -radAngle, mod1AngleDeg < 0);
+            ctx.stroke();
+
+            const endX = cx + radius * Math.cos(-radAngle);
+            const endY = cy + radius * Math.sin(-radAngle);
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy); ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            ctx.fillStyle = '#f59e0b';
+            ctx.beginPath(); ctx.arc(endX, endY, 6, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#6366f1';
+            ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '12px monospace';
+            ctx.fillText(`(x: ${(Math.cos(radAngle)).toFixed(2)}, y: ${(Math.sin(radAngle)).toFixed(2)})`, endX + 8, endY - 8);
+        }
+
+        /* --- PERBAIKAN MODUL 2 --- */
+        function renderVisualMod2(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-circle-notch text-indigo-400"></i> Unit Circle Manipulator
+                        </h3>
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-300 mb-2">
+                                <span>Sudut $\\theta$</span>
+                                <span id="m2-slider-val" class="font-mono text-indigo-400 font-bold">${mod2AngleDeg}°</span>
+                            </div>
+                            <input type="range" min="0" max="360" value="${mod2AngleDeg}" step="1" 
+                                oninput="mod2AngleDeg = parseFloat(this.value); renderVisualMod2Canvas(); updateMod2Readouts();"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-400 mb-1.5 block">Sudut Istimewa:</label>
+                            <div class="grid grid-cols-5 gap-1.5 font-mono text-xs">
+                                <button onclick="setMod2Angle(0)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">0°</button>
+                                <button onclick="setMod2Angle(30)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">30°</button>
+                                <button onclick="setMod2Angle(45)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">45°</button>
+                                <button onclick="setMod2Angle(60)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">60°</button>
+                                <button onclick="setMod2Angle(90)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">90°</button>
+                                <button onclick="setMod2Angle(120)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">120°</button>
+                                <button onclick="setMod2Angle(135)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">135°</button>
+                                <button onclick="setMod2Angle(150)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">150°</button>
+                                <button onclick="setMod2Angle(180)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">180°</button>
+                                <button onclick="setMod2Angle(270)" class="px-2 py-1 bg-slate-800 hover:bg-indigo-600 rounded text-center transition">270°</button>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-mono pt-2">
+                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                                <span class="text-slate-400 block text-[10px]">sin(θ) [Ordinat y]</span>
+                                <span id="m2-sin-val" class="text-emerald-400 font-bold text-sm"></span>
+                            </div>
+                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                                <span class="text-slate-400 block text-[10px]">cos(θ) [Absis x]</span>
+                                <span id="m2-cos-val" class="text-indigo-400 font-bold text-sm"></span>
+                            </div>
+                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                                <span class="text-slate-400 block text-[10px]">tan(θ) [y / x]</span>
+                                <span id="m2-tan-val" class="text-amber-400 font-bold text-sm"></span>
+                            </div>
+                            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                                <span class="text-slate-400 block text-[10px]">Kuadran</span>
+                                <span id="m2-quad-val" class="text-purple-400 font-bold text-sm"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod2Canvas" width="380" height="340" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+            updateMod2Readouts();
+            setTimeout(renderVisualMod2Canvas, 20);
+        }
+
+        function setMod2Angle(val) {
+            mod2AngleDeg = val;
+            const slider = document.querySelector('input[type="range"]');
+            if (slider) slider.value = val;
+            renderVisualMod2Canvas();
+            updateMod2Readouts();
+        }
+
+        function getQuadrant(deg) {
+            const normalized = ((deg % 360) + 360) % 360;
+            if (normalized === 0 || normalized === 90 || normalized === 180 || normalized === 270) return "Sumbu";
+            if (normalized > 0 && normalized < 90) return "I";
+            if (normalized > 90 && normalized < 180) return "II";
+            if (normalized > 180 && normalized < 270) return "III";
+            return "IV";
+        }
+
+        function updateMod2Readouts() {
+            const radAngle = mod2AngleDeg * Math.PI / 180;
+            const sinVal = Math.sin(radAngle);
+            const cosVal = Math.cos(radAngle);
+            const tanVal = Math.abs(cosVal) < 1e-5 ? "Tak Terdefinisi" : Math.tan(radAngle).toFixed(4);
+
+            const sVal = document.getElementById('m2-slider-val');
+            const sElem = document.getElementById('m2-sin-val');
+            const cElem = document.getElementById('m2-cos-val');
+            const tElem = document.getElementById('m2-tan-val');
+            const qElem = document.getElementById('m2-quad-val');
+
+            if (sVal) sVal.innerText = `${mod2AngleDeg}°`;
+            if (sElem) sElem.innerText = sinVal.toFixed(4);
+            if (cElem) cElem.innerText = cosVal.toFixed(4);
+            if (tElem) tElem.innerText = tanVal;
+            if (qElem) qElem.innerText = `Kuadran ${getQuadrant(mod2AngleDeg)}`;
+        }
+
+        function renderVisualMod2Canvas() {
+            const canvas = document.getElementById('mod2Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const radius = 120;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#334155';
+            ctx.font = 'bold 16px sans-serif';
+            ctx.fillText('Q II', cx - 90, cy - 80);
+            ctx.fillText('Q I', cx + 60, cy - 80);
+            ctx.fillText('Q III', cx - 90, cy + 90);
+            ctx.fillText('Q IV', cx + 60, cy + 90);
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(canvas.width, cy);
+            ctx.moveTo(cx, 0); ctx.lineTo(cx, canvas.height);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.stroke();
+
+            const rad = mod2AngleDeg * Math.PI / 180;
+            const px = cx + radius * Math.cos(-rad);
+            const py = cy + radius * Math.sin(-rad);
+
+            ctx.strokeStyle = '#818cf8';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+
+            ctx.fillStyle = '#f43f5e';
+            ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = '12px monospace';
+            ctx.fillText(`P(${(Math.cos(rad)).toFixed(2)}, ${(Math.sin(rad)).toFixed(2)})`, px + (px > cx ? 10 : -90), py + (py > cy ? 15 : -10));
+        }
+
+        /* --- MODUL 3 --- */
+        function renderVisualMod3(container = document.getElementById('moduleContainer')) {
+            if (!container) return;
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-square-root-variable text-indigo-400"></i> Eksplorasi Identitas
+                        </h3>
+
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Pilih Identitas Trigonometri:</label>
+                            <select onchange="mod3SelectedIdentity = this.value; renderVisualMod3();" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl p-2.5 text-xs font-mono focus:border-indigo-500 outline-none">
+                                <option value="pythagoras" ${mod3SelectedIdentity==='pythagoras'?'selected':''}>sin²(θ) + cos²(θ) = 1</option>
+                                <option value="double_sin" ${mod3SelectedIdentity==='double_sin'?'selected':''}>sin(2θ) = 2 sin(θ) cos(θ)</option>
+                                <option value="double_cos" ${mod3SelectedIdentity==='double_cos'?'selected':''}>cos(2θ) = cos²(θ) - sin²(θ)</option>
+                                <option value="tan_sec" ${mod3SelectedIdentity==='tan_sec'?'selected':''}>1 + tan²(θ) = sec²(θ)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-300 mb-2">
+                                <span>Uji Nilai Sudut $\\theta$</span>
+                                <span id="m3-slider-val" class="font-mono text-indigo-400 font-bold">${mod3Theta}°</span>
+                            </div>
+                            <input type="range" min="0" max="360" value="${mod3Theta}" step="5" 
+                                oninput="mod3Theta = parseFloat(this.value); updateMod3All();"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold uppercase text-slate-400">Verifikasi Kebenaran LHS = RHS:</h4>
+                            <div id="identityVerifyOutput" class="text-xs font-mono space-y-1 text-slate-300"></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod3Canvas" width="380" height="340" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+
+            updateMod3All();
+            setTimeout(renderVisualMod3Canvas, 20);
+        }
+
+        function updateMod3All() {
+            const sVal = document.getElementById('m3-slider-val');
+            if (sVal) sVal.innerText = `${mod3Theta}°`;
+            updateMod3IdentityOutput();
+            renderVisualMod3Canvas();
+        }
+
+        function updateMod3IdentityOutput() {
+            const elem = document.getElementById('identityVerifyOutput');
+            if (!elem) return;
+            const rad = mod3Theta * Math.PI / 180;
+            const sin = Math.sin(rad);
+            const cos = Math.cos(rad);
+
+            if (mod3SelectedIdentity === 'pythagoras') {
+                const lhs = (sin*sin + cos*cos).toFixed(5);
+                elem.innerHTML = `
+                    <p>LHS: sin²(${mod3Theta}°) + cos²(${mod3Theta}°)</p>
+                    <p class="text-indigo-400"> = ${(sin*sin).toFixed(4)} + ${(cos*cos).toFixed(4)} = <strong class="text-emerald-400">${lhs}</strong></p>
+                    <p>RHS: <strong class="text-emerald-400">1.0000</strong></p>
+                `;
+            } else if (mod3SelectedIdentity === 'double_sin') {
+                const lhs = Math.sin(2 * rad).toFixed(5);
+                const rhs = (2 * sin * cos).toFixed(5);
+                elem.innerHTML = `
+                    <p>LHS: sin(${2*mod3Theta}°) = <strong class="text-emerald-400">${lhs}</strong></p>
+                    <p>RHS: 2 × sin(${mod3Theta}°) × cos(${mod3Theta}°) = <strong class="text-emerald-400">${rhs}</strong></p>
+                `;
+            } else if (mod3SelectedIdentity === 'double_cos') {
+                const lhs = Math.cos(2 * rad).toFixed(5);
+                const rhs = (cos*cos - sin*sin).toFixed(5);
+                elem.innerHTML = `
+                    <p>LHS: cos(${2*mod3Theta}°) = <strong class="text-emerald-400">${lhs}</strong></p>
+                    <p>RHS: cos²(${mod3Theta}°) - sin²(${mod3Theta}°) = <strong class="text-emerald-400">${rhs}</strong></p>
+                `;
+            } else if (mod3SelectedIdentity === 'tan_sec') {
+                if (Math.abs(cos) < 1e-4) {
+                    elem.innerHTML = `<p class="text-rose-400 font-bold">Error: cos(${mod3Theta}°) = 0, sec/tan tidak terdefinisi!</p>`;
+                    return;
+                }
+                const tan = Math.tan(rad);
+                const sec = 1 / cos;
+                elem.innerHTML = `
+                    <p>LHS: 1 + tan²(${mod3Theta}°) = <strong class="text-emerald-400">${(1 + tan*tan).toFixed(5)}</strong></p>
+                    <p>RHS: sec²(${mod3Theta}°) = <strong class="text-emerald-400">${(sec*sec).toFixed(5)}</strong></p>
+                `;
+            }
+        }
+
+        function renderVisualMod3Canvas() {
+            const canvas = document.getElementById('mod3Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2;
+            const scale = 110;
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            const rad = mod3Theta * Math.PI / 180;
+            const x = Math.cos(rad);
+            const y = Math.sin(rad);
+
+            const px = cx + scale * x;
+            const py = cy - scale * y;
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.arc(cx, cy, scale, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.lineTo(px, py);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(99, 102, 241, 0.15)';
+            ctx.fill();
+
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, cy); ctx.stroke();
+
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(px, cy); ctx.lineTo(px, py); ctx.stroke();
+
+            ctx.strokeStyle = '#f59e0b';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+        }
+
+        /* --- MODUL 4 --- */
+        function renderVisualMod4(container = document.getElementById('moduleContainer')) {
+            if (!container) return;
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-line text-indigo-400"></i> Persamaan Trigonometri
+                        </h3>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Fungsi:</label>
+                                <select onchange="mod4EqType = this.value; updateMod4All();" class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl p-2 text-xs font-mono">
+                                    <option value="sin" ${mod4EqType==='sin'?'selected':''}>sin(x)</option>
+                                    <option value="cos" ${mod4EqType==='cos'?'selected':''}>cos(x)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="text-xs text-slate-400 block mb-1">Nilai Target k:</label>
+                                <input type="number" step="0.1" min="-1.5" max="1.5" value="${mod4Value}" 
+                                    onchange="mod4Value = parseFloat(this.value); updateMod4All();"
+                                    class="w-full bg-slate-950 border border-slate-800 text-slate-100 rounded-xl p-2 text-xs font-mono">
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs text-slate-300 mb-1">
+                                <span>Atur Slider k (-1.0 s.d 1.0)</span>
+                                <span id="m4-slider-val" class="font-mono text-indigo-400 font-bold">${mod4Value}</span>
+                            </div>
+                            <input type="range" min="-1.5" max="1.5" step="0.05" value="${mod4Value}" 
+                                oninput="mod4Value = parseFloat(this.value); updateMod4All();"
+                                class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                        </div>
+
+                        <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold uppercase text-slate-400">Himpunan Penyelesaian HP $[0, 360^{\\circ}]$:</h4>
+                            <div id="m4SolOutput" class="text-xs font-mono"></div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod4Canvas" width="420" height="320" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+
+            updateMod4All();
+            setTimeout(renderVisualMod4Canvas, 20);
+        }
+
+        function updateMod4All() {
+            const sVal = document.getElementById('m4-slider-val');
+            if (sVal) sVal.innerText = mod4Value;
+            updateMod4Solutions();
+            renderVisualMod4Canvas();
+        }
+
+        function updateMod4Solutions() {
+            const elem = document.getElementById('m4SolOutput');
+            if (!elem) return;
+
+            if (Math.abs(mod4Value) > 1.0) {
+                elem.innerHTML = `
+                    <div class="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-400 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Pelanggaran Aturan!</p>
+                        <p class="text-[11px]">Rentang $[-1, 1]$ dilanggar. HP = $\\emptyset$.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let sols = [];
+            if (mod4EqType === 'sin') {
+                const alphaRad = Math.asin(mod4Value);
+                let alphaDeg = Math.round((alphaRad * 180 / Math.PI) * 100) / 100;
+                if (alphaDeg < 0) alphaDeg += 360;
+
+                const sol1 = (alphaDeg % 360).toFixed(1);
+                const sol2 = ((180 - alphaDeg + 360) % 360).toFixed(1);
+                sols = Array.from(new Set([sol1, sol2])).sort((a,b)=>a-b);
+            } else {
+                const alphaRad = Math.acos(mod4Value);
+                const alphaDeg = (alphaRad * 180 / Math.PI);
+                const sol1 = alphaDeg.toFixed(1);
+                const sol2 = (360 - alphaDeg).toFixed(1);
+                sols = Array.from(new Set([sol1, sol2])).sort((a,b)=>a-b);
+            }
+
+            elem.innerHTML = `<p class="text-emerald-400 font-bold">HP = { ${sols.map(s => s + '°').join(', ')} }</p>`;
+        }
+
+        function renderVisualMod4Canvas() {
+            const canvas = document.getElementById('mod4Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cy = h / 2;
+
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(30, cy); ctx.lineTo(w - 10, cy);
+            ctx.moveTo(30, 20); ctx.lineTo(30, h - 20);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            const plotWidth = w - 50;
+
+            for (let px = 0; px <= plotWidth; px++) {
+                const deg = (px / plotWidth) * 360;
+                const rad = deg * Math.PI / 180;
+                const val = mod4EqType === 'sin' ? Math.sin(rad) : Math.cos(rad);
+                const py = cy - val * (h / 3);
+
+                if (px === 0) ctx.moveTo(30 + px, py);
+                else ctx.lineTo(30 + px, py);
+            }
+            ctx.stroke();
+
+            const targetY = cy - mod4Value * (h / 3);
+            ctx.strokeStyle = Math.abs(mod4Value) > 1.0 ? '#f43f5e' : '#10b981';
+            ctx.setLineDash([5, 5]);
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(30, targetY); ctx.lineTo(w - 10, targetY);
+            ctx.stroke();
+            ctx.setLineDash([]);
+        }
+
+        /* --- PERBAIKAN MODUL 5 --- */
+        function renderVisualMod5(container = document.getElementById('moduleContainer')) {
+            if (!container) return;
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wave-square text-indigo-400"></i> Parameters: y = A sin(Bx + C) + D
+                        </h3>
+
+                        <div class="flex p-1 bg-slate-950 rounded-xl border border-slate-800 text-xs font-medium">
+                            <button onclick="mod5Mode='single'; renderVisualView(document.getElementById('moduleContainer'));" class="flex-1 py-1.5 rounded-lg ${mod5Mode==='single'?'bg-indigo-600 text-white':'text-slate-400'}">Gelombang Tunggal</button>
+                            <button onclick="mod5Mode='add'; renderVisualView(document.getElementById('moduleContainer'));" class="flex-1 py-1.5 rounded-lg ${mod5Mode==='add'?'bg-indigo-600 text-white':'text-slate-400'}">Penjumlahan (+)</button>
+                            <button onclick="mod5Mode='mul'; renderVisualView(document.getElementById('moduleContainer'));" class="flex-1 py-1.5 rounded-lg ${mod5Mode==='mul'?'bg-indigo-600 text-white':'text-slate-400'}">Perkalian (&times;)</button>
+                        </div>
+
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Amplitudo (A):</span>
+                                    <span id="m5A-val" class="font-mono text-indigo-400 font-bold">${mod5A}</span>
+                                </div>
+                                <input type="range" min="0.2" max="3.0" step="0.1" value="${mod5A}" 
+                                    oninput="mod5A = parseFloat(this.value); updateMod5All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Frekuensi / B (Periode T = 2π/B):</span>
+                                    <span id="m5B-val" class="font-mono text-indigo-400 font-bold">${mod5B}</span>
+                                </div>
+                                <input type="range" min="0.5" max="4.0" step="0.5" value="${mod5B}" 
+                                    oninput="mod5B = parseFloat(this.value); updateMod5All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Pergeseran Fase (C):</span>
+                                    <span id="m5C-val" class="font-mono text-indigo-400 font-bold">${mod5C}</span>
+                                </div>
+                                <input type="range" min="-3.14" max="3.14" step="0.314" value="${mod5C}" 
+                                    oninput="mod5C = parseFloat(this.value); updateMod5All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Pergeseran Vertikal (D):</span>
+                                    <span id="m5D-val" class="font-mono text-indigo-400 font-bold">${mod5D}</span>
+                                </div>
+                                <input type="range" min="-1.5" max="1.5" step="0.25" value="${mod5D}" 
+                                    oninput="mod5D = parseFloat(this.value); updateMod5All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+                        </div>
+
+                        <div id="m5-readout" class="p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono space-y-1"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod5Canvas" width="420" height="320" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+
+            updateMod5All();
+            setTimeout(renderVisualMod5Canvas, 20);
+        }
+
+        function updateMod5All() {
+            const eA = document.getElementById('m5A-val');
+            const eB = document.getElementById('m5B-val');
+            const eC = document.getElementById('m5C-val');
+            const eD = document.getElementById('m5D-val');
+            const eReadout = document.getElementById('m5-readout');
+
+            if (eA) eA.innerText = mod5A;
+            if (eB) eB.innerText = mod5B;
+            if (eC) eC.innerText = mod5C;
+            if (eD) eD.innerText = mod5D;
+
+            if (eReadout) {
+                const period = (2 * Math.PI / mod5B).toFixed(2);
+                const periodDeg = (360 / mod5B).toFixed(0);
+                const shift = (-mod5C / mod5B).toFixed(2);
+                eReadout.innerHTML = `
+                    <p class="text-indigo-300">Periode T = ${period} rad (${periodDeg}°)</p>
+                    <p class="text-slate-400">Shift Horizontal = ${shift} unit</p>
+                `;
+            }
+            renderVisualMod5Canvas();
+        }
+
+        function renderVisualMod5Canvas() {
+            const canvas = document.getElementById('mod5Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+            const cy = h / 2;
+
+            ctx.clearRect(0, 0, w, h);
+
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+            ctx.moveTo(40, 0); ctx.lineTo(40, h);
+            ctx.stroke();
+
+            const xMax = 4 * Math.PI;
+            const scaleY = 35;
+
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            for (let px = 0; px <= w - 40; px++) {
+                const x = (px / (w - 40)) * xMax;
+                const y = mod5A * Math.sin(mod5B * x + mod5C) + mod5D;
+                const py = cy - y * scaleY;
+
+                if (px === 0) ctx.moveTo(40 + px, py);
+                else ctx.lineTo(40 + px, py);
+            }
+            ctx.stroke();
+
+            if (mod5Mode !== 'single') {
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                for (let px = 0; px <= w - 40; px++) {
+                    const x = (px / (w - 40)) * xMax;
+                    const y2 = Math.cos(x);
+                    const py = cy - y2 * scaleY;
+                    if (px === 0) ctx.moveTo(40 + px, py);
+                    else ctx.lineTo(40 + px, py);
+                }
+                ctx.stroke();
+
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                for (let px = 0; px <= w - 40; px++) {
+                    const x = (px / (w - 40)) * xMax;
+                    const y1 = mod5A * Math.sin(mod5B * x + mod5C) + mod5D;
+                    const y2 = Math.cos(x);
+                    const yRes = mod5Mode === 'add' ? (y1 + y2) : (y1 * y2);
+                    const py = cy - yRes * scaleY;
+
+                    if (px === 0) ctx.moveTo(40 + px, py);
+                    else ctx.lineTo(40 + px, py);
+                }
+                ctx.stroke();
+            }
+        }
+
+        /* --- PERBAIKAN MODUL 6 --- */
+        function renderVisualMod6(container) {
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div class="lg:col-span-5 bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-shapes text-indigo-400"></i> Aturan Sinus & Kosinus
+                        </h3>
+
+                        <div class="space-y-3">
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Panjang Sisi a:</span>
+                                    <span id="m6SideA-val" class="font-mono text-indigo-400 font-bold">${mod6SideA}</span>
+                                </div>
+                                <input type="range" min="2" max="15" step="0.5" value="${mod6SideA}" 
+                                    oninput="mod6SideA = parseFloat(this.value); updateMod6All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Panjang Sisi b:</span>
+                                    <span id="m6SideB-val" class="font-mono text-indigo-400 font-bold">${mod6SideB}</span>
+                                </div>
+                                <input type="range" min="2" max="15" step="0.5" value="${mod6SideB}" 
+                                    oninput="mod6SideB = parseFloat(this.value); updateMod6All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-xs text-slate-300">
+                                    <span>Sudut Apit C (°):</span>
+                                    <span id="m6AngleC-val" class="font-mono text-indigo-400 font-bold">${mod6AngleC}°</span>
+                                </div>
+                                <input type="range" min="10" max="160" step="5" value="${mod6AngleC}" 
+                                    oninput="mod6AngleC = parseFloat(this.value); updateMod6All();"
+                                    class="w-full h-1.5 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-indigo-500">
+                            </div>
+                        </div>
+
+                        <div id="m6CalcOutput" class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2 text-xs font-mono"></div>
+                    </div>
+
+                    <div class="lg:col-span-7 bg-slate-900 border border-slate-800 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[380px]">
+                        <canvas id="mod6Canvas" width="400" height="320" class="max-w-full rounded-xl bg-slate-950 border border-slate-800 shadow-inner"></canvas>
+                    </div>
+                </div>
+            `;
+
+            updateMod6All();
+            setTimeout(renderVisualMod6Canvas, 20);
+        }
+
+        function updateMod6All() {
+            const eA = document.getElementById('m6SideA-val');
+            const eB = document.getElementById('m6SideB-val');
+            const eC = document.getElementById('m6AngleC-val');
+
+            if (eA) eA.innerText = mod6SideA;
+            if (eB) eB.innerText = mod6SideB;
+            if (eC) eC.innerText = `${mod6AngleC}°`;
+
+            updateMod6Calculations();
+            renderVisualMod6Canvas();
+        }
+
+        function updateMod6Calculations() {
+            const elem = document.getElementById('m6CalcOutput');
+            if (!elem) return;
+
+            const radC = mod6AngleC * Math.PI / 180;
+            const cSq = mod6SideA * mod6SideA + mod6SideB * mod6SideB - 2 * mod6SideA * mod6SideB * Math.cos(radC);
+            const sideC = Math.sqrt(cSq);
+
+            if (mod6SideA + mod6SideB <= sideC || mod6SideA + sideC <= mod6SideB || mod6SideB + sideC <= mod6SideA) {
+                elem.innerHTML = `
+                    <div class="p-2.5 bg-rose-500/10 border border-rose-500/30 rounded-lg text-rose-400 space-y-1">
+                        <p class="font-bold flex items-center gap-1.5"><i class="fa-solid fa-triangle-exclamation"></i> Segitiga Tidak Valid!</p>
+                        <p class="text-[11px]">Panjang sisi melanggar pertidaksamaan segitiga ($a + b > c$).</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sinA = (mod6SideA * Math.sin(radC)) / sideC;
+            const angleA = (Math.asin(Math.min(1, Math.max(-1, sinA))) * 180 / Math.PI);
+            const angleB = 180 - mod6AngleC - angleA;
+            const area = 0.5 * mod6SideA * mod6SideB * Math.sin(radC);
+
+            elem.innerHTML = `
+                <div class="space-y-1 text-slate-300">
+                    <p class="text-amber-400 font-bold">Panjang Sisi c = ${sideC.toFixed(2)} unit</p>
+                    <p>Sudut A = ${angleA.toFixed(1)}° | Sudut B = ${angleB.toFixed(1)}°</p>
+                    <p class="text-emerald-400 font-bold">Luas Segitiga = ${area.toFixed(2)} unit²</p>
+                </div>
+            `;
+        }
+
+        function renderVisualMod6Canvas() {
+            const canvas = document.getElementById('mod6Canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const radC = mod6AngleC * Math.PI / 180;
+            const cSq = mod6SideA * mod6SideA + mod6SideB * mod6SideB - 2 * mod6SideA * mod6SideB * Math.cos(radC);
+            const sideC = Math.sqrt(cSq);
+
+            const scale = 14;
+            const origX = 80;
+            const origY = h - 60;
+
+            const Cx = origX;
+            const Cy = origY;
+            const Ax = Cx + mod6SideB * scale;
+            const Ay = Cy;
+            const Bx = Cx + mod6SideA * scale * Math.cos(-radC);
+            const By = Cy + mod6SideA * scale * Math.sin(-radC);
+
+            ctx.strokeStyle = '#6366f1';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(Cx, Cy);
+            ctx.lineTo(Ax, Ay);
+            ctx.lineTo(Bx, By);
+            ctx.closePath();
+            ctx.fillStyle = 'rgba(99, 102, 241, 0.1)';
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = '#f8fafc';
+            ctx.font = 'bold 12px sans-serif';
+            ctx.fillText(`C (${mod6AngleC}°)`, Cx - 25, Cy + 15);
+            ctx.fillText('A', Ax + 10, Ay + 5);
+            ctx.fillText('B', Bx - 5, By - 10);
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillText(`c = ${sideC.toFixed(1)}`, (Ax + Bx) / 2 + 5, (Ay + By) / 2);
+            ctx.fillText(`a = ${mod6SideA}`, (Cx + Bx) / 2 - 20, (Cy + By) / 2);
+            ctx.fillText(`b = ${mod6SideB}`, (Cx + Ax) / 2, Cy + 20);
+        }
+
+        /* --- SOLVER & KUIS --- */
+        function renderSolverView(container) {
+            container.innerHTML = `
+                <div class="max-w-3xl mx-auto bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+                    <div class="border-b border-slate-800 pb-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-calculator text-indigo-400"></i> Pemecah Masalah Otomatis
+                        </h3>
+                    </div>
+                    <div id="solverInputForm" class="space-y-4"></div>
+                    <div id="solverStepResult" class="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-2">
+                        <h4 class="text-xs font-bold uppercase text-slate-400">Langkah Penyelesaian:</h4>
+                        <div id="solverStepsBody" class="text-xs font-mono space-y-2 text-slate-300"></div>
+                    </div>
+                </div>
+            `;
+            renderModuleSpecificSolverForm();
+        }
+
+        function renderModuleSpecificSolverForm() {
+            const formContainer = document.getElementById('solverInputForm');
+            if (!formContainer) return;
+
+            if (currentModule === 1) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Input Derajat (°):</label>
+                            <input type="number" id="m1SolverVal" value="135" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="runMod1Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Hitung Konversi</button>
+                        </div>
+                    </div>
+                `;
+                runMod1Solver();
+            } else if (currentModule === 2) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sudut θ (°):</label>
+                            <input type="number" id="m2SolverVal" value="240" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="runMod2Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Hitung Sudut Berelasi</button>
+                        </div>
+                    </div>
+                `;
+                runMod2Solver();
+            } else if (currentModule === 3) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sudut α (°):</label>
+                            <input type="number" id="m3SolverA" value="45" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sudut β (°):</label>
+                            <input type="number" id="m3SolverB" value="30" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                    </div>
+                    <button onclick="runMod3Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Hitung Penjumlahan Sudut</button>
+                `;
+                runMod3Solver();
+            } else if (currentModule === 4) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Fungsi:</label>
+                            <select id="m4SolverType" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                                <option value="sin">sin(x)</option>
+                                <option value="cos">cos(x)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Nilai k:</label>
+                            <input type="number" step="0.1" id="m4SolverK" value="0.866" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div class="flex items-end">
+                            <button onclick="runMod4Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Cari HP</button>
+                        </div>
+                    </div>
+                `;
+                runMod4Solver();
+            } else if (currentModule === 5) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Amplitudo A:</label>
+                            <input type="number" id="m5SolverA" value="3" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Frekuensi B:</label>
+                            <input type="number" id="m5SolverB" value="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                    </div>
+                    <button onclick="runMod5Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Kalkulasi Karakteristik Gelombang</button>
+                `;
+                runMod5Solver();
+            } else if (currentModule === 6) {
+                formContainer.innerHTML = `
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sisi a:</label>
+                            <input type="number" id="m6SolverA" value="7" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sisi b:</label>
+                            <input type="number" id="m6SolverB" value="8" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                        <div>
+                            <label class="text-xs text-slate-300 block mb-1">Sisi c:</label>
+                            <input type="number" id="m6SolverC" value="9" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-xs text-slate-100 font-mono">
+                        </div>
+                    </div>
+                    <button onclick="runMod6Solver()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-500 rounded-xl text-xs font-bold text-white transition">Hitung Sudut SSS & Luas</button>
+                `;
+                runMod6Solver();
+            }
+        }
+
+        function runMod1Solver() {
+            const deg = parseFloat(document.getElementById('m1SolverVal').value) || 0;
+            const rad = (deg * Math.PI / 180).toFixed(5);
+            const rev = (deg / 360).toFixed(5);
+            document.getElementById('solverStepsBody').innerHTML = `
+                <p>1. Radian: ${deg} × (π / 180) = <strong class="text-emerald-400">${rad} rad</strong></p>
+                <p>2. Putaran: ${deg} / 360 = <strong class="text-amber-400">${rev} putaran</strong></p>
+            `;
+            triggerMathRender();
+        }
+
+        function runMod2Solver() {
+            const deg = parseFloat(document.getElementById('m2SolverVal').value) || 0;
+            const norm = ((deg % 360) + 360) % 360;
+            const rad = norm * Math.PI / 180;
+            document.getElementById('solverStepsBody').innerHTML = `
+                <p>Sudut Normal $[0, 360^{\\circ}]$: <strong>${norm}°</strong> (${getQuadrant(norm)})</p>
+                <p class="text-emerald-400">sin(${deg}°) = ${(Math.sin(rad)).toFixed(4)}</p>
+                <p class="text-indigo-400">cos(${deg}°) = ${(Math.cos(rad)).toFixed(4)}</p>
+            `;
+            triggerMathRender();
+        }
+
+        function runMod3Solver() {
+            const a = parseFloat(document.getElementById('m3SolverA').value) || 0;
+            const b = parseFloat(document.getElementById('m3SolverB').value) || 0;
+            const radA = a * Math.PI / 180;
+            const radB = b * Math.PI / 180;
+            const sinSum = Math.sin(radA + radB).toFixed(4);
+            const cosSum = Math.cos(radA + radB).toFixed(4);
+
+            document.getElementById('solverStepsBody').innerHTML = `
+                <p>1. $\\sin(${a}^{\\circ} + ${b}^{\\circ}) = \\sin(${a}^{\\circ})\\cos(${b}^{\\circ}) + \\cos(${a}^{\\circ})\\sin(${b}^{\\circ}) = \\mathbf{${sinSum}}$</p>
+                <p>2. $\\cos(${a}^{\\circ} + ${b}^{\\circ}) = \\cos(${a}^{\\circ})\\cos(${b}^{\\circ}) - \\sin(${a}^{\\circ})\\sin(${b}^{\\circ}) = \\mathbf{${cosSum}}$</p>
+            `;
+            triggerMathRender();
+        }
+
+        function runMod4Solver() {
+            const type = document.getElementById('m4SolverType').value;
+            const k = parseFloat(document.getElementById('m4SolverK').value) || 0;
+
+            if (Math.abs(k) > 1.0) {
+                document.getElementById('solverStepsBody').innerHTML = `<p class="text-rose-400">|k| > 1. Tidak ada solusi real.</p>`;
+            } else {
+                let solText = "";
+                if (type === 'sin') {
+                    const alpha = Math.asin(k) * 180 / Math.PI;
+                    const a1 = ((alpha % 360) + 360) % 360;
+                    const a2 = ((180 - alpha) % 360 + 360) % 360;
+                    solText = `x = ${a1.toFixed(1)}° atau x = ${a2.toFixed(1)}°`;
+                } else {
+                    const alpha = Math.acos(k) * 180 / Math.PI;
+                    solText = `x = ${alpha.toFixed(1)}° atau x = ${(360 - alpha).toFixed(1)}°`;
+                }
+                document.getElementById('solverStepsBody').innerHTML = `<p class="text-emerald-400">Solusi HP: <strong>${solText}</strong></p>`;
+            }
+            triggerMathRender();
+        }
+
+        function runMod5Solver() {
+            const A = parseFloat(document.getElementById('m5SolverA').value) || 1;
+            const B = parseFloat(document.getElementById('m5SolverB').value) || 1;
+            document.getElementById('solverStepsBody').innerHTML = `
+                <p>1. Amplitudo $|A| = \\mathbf{${Math.abs(A)}}$</p>
+                <p>2. Periode $T = \\frac{2\\pi}{${B}} = \\mathbf{${(2*Math.PI/B).toFixed(4)} \\text{ rad}}$ (${(360/B).toFixed(1)}°)</p>
+            `;
+            triggerMathRender();
+        }
+
+        function runMod6Solver() {
+            const a = parseFloat(document.getElementById('m6SolverA').value) || 1;
+            const b = parseFloat(document.getElementById('m6SolverB').value) || 1;
+            const c = parseFloat(document.getElementById('m6SolverC').value) || 1;
+
+            if (a + b <= c || a + c <= b || b + c <= a) {
+                document.getElementById('solverStepsBody').innerHTML = `<p class="text-rose-400">Sisi tidak memenuhi pertidaksamaan segitiga.</p>`;
+                return;
+            }
+
+            const cosC = (a*a + b*b - c*c) / (2 * a * b);
+            const degC = (Math.acos(Math.min(1, Math.max(-1, cosC))) * 180 / Math.PI).toFixed(2);
+            const s = (a + b + c) / 2;
+            const area = Math.sqrt(s * (s - a) * (s - b) * (s - c)).toFixed(2);
+
+            document.getElementById('solverStepsBody').innerHTML = `
+                <p>1. Sudut C = <strong class="text-emerald-400">${degC}°</strong></p>
+                <p>2. Luas Segitiga = <strong class="text-amber-400">${area} unit²</strong></p>
+            `;
+            triggerMathRender();
+        }
+
+        function renderQuizView(container) {
+            const questions = quizData[currentModule];
+            let html = `
+                <div class="max-w-3xl mx-auto space-y-6">
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-bold text-white">Kuis Interaktif - Modul ${currentModule}</h3>
+                            <p class="text-xs text-slate-400">Jawab 5 pertanyaan berikut untuk menguji pemahamanmu.</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-400 block">Skor Modul Ini:</span>
+                            <span class="text-lg font-bold text-amber-400">${quizScores[currentModule]} / 5</span>
+                        </div>
+                    </div>
+            `;
+
+            questions.forEach((q, idx) => {
+                const selectedOpt = quizAnswers[currentModule][idx];
+                html += `
+                    <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl space-y-3">
+                        <p class="text-sm font-semibold text-slate-100">${idx + 1}. ${q.q}</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                `;
+
+                q.opts.forEach((opt, optIdx) => {
+                    const isSelected = selectedOpt === optIdx;
+                    const isCorrect = q.ans === optIdx;
+                    let btnClass = "bg-slate-950 border-slate-800 text-slate-300 hover:border-indigo-500/50";
+
+                    if (selectedOpt !== undefined) {
+                        if (isSelected && isCorrect) btnClass = "bg-emerald-600/20 border-emerald-500 text-emerald-300 font-bold";
+                        else if (isSelected && !isCorrect) btnClass = "bg-rose-600/20 border-rose-500 text-rose-300 font-bold";
+                        else if (isCorrect) btnClass = "bg-emerald-600/10 border-emerald-500/50 text-emerald-400";
+                    }
+
+                    html += `
+                        <button onclick="handleQuizAnswer(${idx}, ${optIdx})" class="p-3 border rounded-xl text-xs text-left transition-all flex items-center gap-2 ${btnClass}">
+                            <span class="w-5 h-5 rounded-full border flex items-center justify-center shrink-0 text-[10px] ${isSelected ? 'border-indigo-400 bg-indigo-500/20' : 'border-slate-700'}">${String.fromCharCode(65 + optIdx)}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `;
+                });
+
+                html += `</div>`;
+
+                if (selectedOpt !== undefined) {
+                    html += `
+                        <div class="p-3 bg-slate-950 border border-slate-800/80 rounded-xl text-xs space-y-1">
+                            <p class="font-bold ${selectedOpt === q.ans ? 'text-emerald-400' : 'text-rose-400'}">
+                                ${selectedOpt === q.ans ? '✓ Jawaban Benar!' : '✗ Jawaban Belum Tepat'}
+                            </p>
+                            <p class="text-slate-400">${q.exp}</p>
+                        </div>
+                    `;
+                }
+
+                html += `</div>`;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+        }
+
+        function handleQuizAnswer(qIdx, optIdx) {
+            quizAnswers[currentModule][qIdx] = optIdx;
+            let score = 0;
+            quizData[currentModule].forEach((q, idx) => {
+                if (quizAnswers[currentModule][idx] === q.ans) score++;
+            });
+            quizScores[currentModule] = score;
+
+            const badge = document.getElementById(`badge-quiz-${currentModule}`);
+            if (badge) badge.innerText = `${score}/5`;
+
+            updateOverallScore();
+            renderQuizView(document.getElementById('moduleContainer'));
+            triggerMathRender();
+        }
+
+        function updateOverallScore() {
+            let total = 0;
+            for (let i = 1; i <= 6; i++) total += quizScores[i] || 0;
+            const textElem = document.getElementById('overallScoreText');
+            if (textElem) textElem.innerText = `${total} / 30`;
+        }
+
+        // Initialize App on load
+        window.onload = function() {
+            switchModule(1);
+        };
+    </script>
+</body>
+</html>

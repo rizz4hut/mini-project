@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kharisa Adinda Queenadia</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- CSS Eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header & Navigasi -->
+    <header id="header">
+        <nav class="nav-container">
+            <a href="#beranda" class="brand">
+                <span class="brand-initial">K</span>
+                <span class="brand-text">KAQ</span>
+            </a>
+            
+            <button id="tombolMenu" aria-label="Buka Menu" aria-expanded="false">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <ul id="menuNav" class="nav-links">
+                <li><a href="#beranda" class="nav-link active">
+                    <i data-lucide="home"></i> Beranda</a></li>
+                <li><a href="#tentang" class="nav-link">
+                    <i data-lucide="user"></i> Tentang</a></li>
+                <li><a href="#pendidikan" class="nav-link">
+                    <i data-lucide="graduation-cap"></i> Pendidikan</a></li>
+                <li><a href="#keahlian" class="nav-link">
+                    <i data-lucide="cpu"></i> Keahlian</a></li>
+                <li><a href="#proyek" class="nav-link">
+                    <i data-lucide="folder-git-2"></i> Proyek</a></li>
+                <li><a href="#cv" class="nav-link">
+                    <i data-lucide="file-text"></i> CV</a></li>
+                <li><a href="#kontak" class="nav-link">
+                    <i data-lucide="mail"></i> Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Beranda -->
+        <section id="beranda" class="beranda-utama reveal">
+            <div class="beranda-badge">
+                <span class="beranda-badge-dot"></span>
+                <span id="teksSambutan">Selamat datang di portofolio saya!</span>
+            </div>
+            
+            <h1 id="namaSaya" class="beranda-heading">Kharisa Adinda Queenadia</h1>
+            <h2 id="taglineSaya" class="beranda-deskripsi">Web Developer</h2>
+            
+            <div class="beranda-actions">
+                <a class="btn btn-primary" href="#proyek">
+                    <i data-lucide="sparkles"></i> Lihat Proyek
+                </a>
+                <a class="btn btn-outline" href="#kontak">
+                    <i data-lucide="send"></i> Hubungi Saya
+                </a>
+            </div>
+        </section>
+
+        <!-- Tentang Saya -->
+        <section id="tentang" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="user-check" class="section-icon"></i>
+                <h2>Tentang Saya</h2>
+            </div>
+            
+            <div class="profile-layout">
+                <div class="profile-photo-wrapper">
+                    <div class="profile-photo-frame">
+                        <img src="risa_cantik.jpeg" alt="Foto Kharisa Adinda Queenadia" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+                        <div class="profile-photo-fallback"><span>K</span></div>
+                    </div>
+                    <div class="profile-major">
+                        <i data-lucide="code"></i> Computer Science Education
+                    </div>
+                </div>
+                
+                <div class="profile-bio">
+                    <p class="profile-intro">Halo, saya <strong>Kharisa Adinda Queenadia</strong>.</p>
+                    <p>Saya memiliki minat pada pembuatan media pembelajaran interaktif dan pengembangan aplikasi web berbasis HTML, CSS, JavaScript, dan C/Python.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pendidikan -->
+        <section id="pendidikan" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="graduation-cap" class="section-icon"></i>
+                <h2>Pendidikan</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"><i data-lucide="award"></i></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2025 - Sekarang</span>
+                        <h3>Universitas Pendidikan Indonesia (UPI)</h3>
+                        <p class="timeline-institusi">Pendidikan Ilmu Komputer S1</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-dot"><i data-lucide="book"></i></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2022 - 2025</span>
+                        <h3>SMAN 1 Cikarang Selatan</h3>
+                        <p class="timeline-institusi">Kurikulum Merdeka - Fokus Mata Pembelajaran: Matematika Lanjut, Biologi, Kimia, Fisika</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Keahlian -->
+        <section id="keahlian" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="layers" class="section-icon"></i>
+                <h2>Keahlian</h2>
+            </div>
+            <p class="section-intro">Arahkan kursor pada setiap keahlian untuk melihat penjelasan singkat.</p>
+
+            <div class="skill-kategori-list">
+                <!-- Kategori 1: Pemrograman -->
+                <div class="skill-kategori">
+                    <div class="skill-kategori-header">
+                        <div class="skill-kategori-icon"><i data-lucide="code-2"></i></div>
+                        <h3>Pemrograman & Dev</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-tooltip="Penguasaan logika dasar, kondisi dan perulangan.">
+                            <i class="fa-solid fa-terminal"></i> Dasar Pemrograman
+                        </div>
+                        <div class="skill-item" data-tooltip="struktur semantik & styling tata letak.">
+                           <i class="fa-solid fa-file-code"></i> HTML & CSS
+                        </div>
+                        <div class="skill-item" data-tooltip="Manipulasi DOM interaktif & logika.">
+                            <i class="fa-brands fa-js"></i> JavaScript (Dasar)
+                        </div>
+                        <div class="skill-item" data-tooltip="Struktur data, pointer, struct, etc.">
+                            <i class="fa-solid fa-c"></i> Bahasa C
+                        </div>
+                        <div class="skill-item" data-tooltip="Matriks NumPy & enkripsi RSA dasar.">
+                            <i class="fa-brands fa-python"></i> Python
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 2: Desain -->
+                <div class="skill-kategori">
+                    <div class="skill-kategori-header">
+                        <div class="skill-kategori-icon"><i data-lucide="palette"></i></div>
+                        <h3>Desain & Visual</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-tooltip="Pembuatan layout UI.">
+                            <i class="fa-brands fa-figma"></i> Figma (Dasar)
+                        </div>
+                        <div class="skill-item" data-tooltip="Desain grafis, poster seminar, etc.">
+                            <i class="fa-solid fa-paint-brush"></i> Canva
+                        </div>
+                        <div class="skill-item" data-tooltip="Editing video pembelajaran, konten TikTok, & reel.">
+                            <i class="fa-solid fa-video"></i> CapCut
+                        </div>
+                        <div class="skill-item" data-tooltip="Ilustrasi digital & tata letak visual.">
+                            <i class="fa-solid fa-pen-to-square"></i> Digital Illustration
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kategori 3: Skill -->
+                <div class="skill-kategori">
+                    <div class="skill-kategori-header">
+                        <div class="skill-kategori-icon"><i data-lucide="briefcase"></i></div>
+                        <h3>Hard Skill & Soft Skill</h3>
+                    </div>
+                    <div class="skill-list">
+                        <div class="skill-item" data-tooltip="Pengolahan dokumen, laporan, & spreadsheet inventaris.">
+                            <i data-lucide="file-spreadsheet"></i> Microsoft Office / Google Workspace
+                        </div>
+                        <div class="skill-item" data-tooltip="Pengalaman Master of Ceremonies (MC) & komunikasi publik.">
+                            <i data-lucide="mic"></i> Public Speaking & Public Relations
+                        </div>
+                        <div class="skill-item" data-tooltip="Penyusunan naskah video & penulisan teks.">
+                            <i data-lucide="edit-3"></i> Copywriting
+                        </div>
+                        <div class="skill-item" data-tooltip="Koordinasi acara, manajemen kepanitiaan, & kerjasama tim.">
+                            <i data-lucide="users"></i> Event Coordination & Teamwork
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proyek -->
+        <section id="proyek" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="folder-git-2" class="section-icon"></i>
+                <h2>Proyek Sederhana</h2>
+            </div>
+            
+            <div class="project-list">
+                <!-- Proyek 1 -->
+                <article class="project-card">
+                    <div class="project-card-body">
+                        <h3 class="project-title">CalcuLust</h3>
+                        <p class="project-deskripsi">
+                            Aplikasi pendamping pembelajaran Kalkulus interaktif untuk mencatat tugas, memantau progress deadline, dan modul/simulasi interaktif.
+                        </p>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="calculust.html" target="_blank" class="btn btn-primary btn-block">
+                            <i data-lucide="external-link"></i> Buka Simulasi Aplikasi
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Proyek 2 -->
+                <article class="project-card">
+                    <div class="project-card-body">
+                        <h3 class="project-title">Website Kalkulus</h3>
+                        <p class="project-deskripsi">
+                            Proyek Tugas Besar Kalkulus semester satu yang dikerjakan secara kolaboratif untuk membantu pembelajaran mata kuliah Kalkulus.
+                        </p>
+                    </div>
+                    <div class="project-card-footer">
+                        <a href="https://the-world-of-calculus.netlify.app" target="_blank" rel="noopener" class="btn btn-primary btn-block">
+                            <i data-lucide="globe"></i> Kunjungi Website
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CV -->
+        <section id="cv" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="file-text" class="section-icon"></i>
+                <h2>Curriculum Vitae (CV)</h2>
+            </div>
+            <div class="cv-panel">
+                <div class="cv-details">
+                    <h3>CV Kharisa Adinda Queenadia</h3>
+                    <p>Ringkasan akademik, pencapaian prestasi, riwayat organisasi, dan keahlian.</p>
+                </div>
+                <div class="cv-actions">
+                    <a href="https://drive.google.com/file/d/1NCDtfu-lEhD29gy1kG3bm9MNgIhf4oWI/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">
+                        <i data-lucide="eye"></i> Lihat CV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kontak -->
+        <section id="kontak" class="content-section reveal">
+            <div class="section-header">
+                <i data-lucide="mail" class="section-icon"></i>
+                <h2>Hubungi Saya</h2>
+            </div>
+
+            <div class="contact-layout">
+                <div class="contact-info">
+                    <h3>Let's Connect!</h3>
+                    <p>Silahkan hubungi saya melalui media sosial di bawah ini atau kirimkan pesan langsung melalui formulir.</p>
+
+                    <div class="social-link-list">
+                        <a href="mailto:kharisaqueen@student.upi.edu" class="social-link" data-tooltip="Email Resmi UPI">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Gmail</span>
+                        </a>
+                        <a href="https://wa.me/6287877292111" target="_blank" class="social-link" data-tooltip="WhatsApp Direct">
+                            <i class="fa-brands fa-whatsapp"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://www.instagram.com/kharisa_.03/" target="_blank" class="social-link" data-tooltip="Instagram Profile">
+                            <i class="fa-brands fa-instagram"></i>
+                            <span>Instagram</span>
+                        </a>
+                        <a href="https://linkedin.com/in/kharisaadindaqueenadia" target="_blank" class="social-link" data-tooltip="LinkedIn Profile">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LinkedIn</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="contact-form-wrapper">
+                    <form id="formKontak">
+                        <div class="form-group">
+                            <label for="nama"><i data-lucide="user"></i> Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email"><i data-lucide="at-sign"></i> Alamat Email</label>
+                            <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pesan"><i data-lucide="message-circle"></i> Pesan</label>
+                            <textarea id="pesan" name="pesan" rows="4" placeholder="Tuliskan pesan Anda di sini..." required></textarea>
+                            <p id="jumlahKarakter" class="character-counter">0 karakter</p>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">
+                            <i data-lucide="send"></i> Kirim Pesan
+                        </button>
+                        <p id="pesanForm" class="form-feedback" role="status"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>Kharisa Adinda Queenadia</h3>
+                <p>Pendidikan Ilmu Komputer UPI 2025</p>
+            </div>
+            
+            <div class="footer-links">
+                <a href="#beranda">Beranda</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#keahlian">Keahlian</a>
+                <a href="#proyek">Proyek</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+            
+            <p id="teksHakCipta" class="copyright"></p>
+        </div>
+    </footer>
+
+    <!-- Skrip JavaScript & Inisialisasi Ikon -->
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>

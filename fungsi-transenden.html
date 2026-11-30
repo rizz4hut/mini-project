@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulasi Interaktif Fungsi Transenden - Kalkulus UPI</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        upi: {
+                            blue: '#003366',
+                            gold: '#FFCC00',
+                            red: '#CC0000',
+                            dark: '#0f172a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- KaTeX CSS & JS for Math Rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        /* Custom scrollbars and transition effects */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+        .math-box {
+            background: rgba(30, 41, 59, 0.7);
+            border-left: 4px solid #3b82f6;
+        }
+        .tooltip-card {
+            backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Application Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center font-bold text-white text-xl shadow-md border border-blue-400/30">
+                    <i class="fa-solid font-mono">f(x)</i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white flex items-center gap-2">
+                        Simulasi Interaktif Fungsi Transenden
+                        <span class="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30">Kalkulus I</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">
+                        S1 Pendidikan Ilmu Komputer • Universitas Pendidikan Indonesia | Dosen Pengampu: <span class="text-yellow-400 font-medium">Enjun Junaeti, M.Si.</span>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-3 text-xs">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Engine Kalkulus Aktif
+                </div>
+                <button onclick="resetAllVisuals()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition flex items-center gap-1.5 border border-slate-700">
+                    <i class="fa-solid fa-rotate-right text-xs"></i> Reset Visual
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Layout -->
+    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+        
+        <!-- Sidebar Navigation Menu (Left) -->
+        <aside class="w-full lg:w-72 bg-slate-900/90 border-r border-slate-800 flex-shrink-0 flex flex-col">
+            <div class="p-4 border-b border-slate-800">
+                <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                    <span>Menu Materi & Eksplorasi</span>
+                    <i class="fa-solid fa-compass text-blue-400"></i>
+                </h2>
+            </div>
+            
+            <nav class="p-2 space-y-1 overflow-y-auto flex-1 text-sm">
+                <button onclick="switchTab('intro')" id="btn-intro" class="nav-btn active w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left bg-blue-600/20 text-blue-400 border border-blue-500/30">
+                    <i class="fa-solid fa-graduation-cap w-5 text-center text-blue-400"></i>
+                    <div>
+                        <div class="font-semibold">Pengantar & Konteks CS</div>
+                        <div class="text-[11px] opacity-70">Peta konsep & dasar materi</div>
+                    </div>
+                </button>
+
+                <div class="pt-2 pb-1 px-3 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Topik Utama</div>
+
+                <button onclick="switchTab('ln')" id="btn-ln" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-wave-square w-5 text-center text-emerald-400"></i>
+                    <div>
+                        <div class="font-semibold">1. Logaritma Asli (ln x)</div>
+                        <div class="text-[11px] text-slate-400">Basis e, sifat, & grafik</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('log')" id="btn-log" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-chart-line w-5 text-center text-cyan-400"></i>
+                    <div>
+                        <div class="font-semibold">2. Logaritma Umum (log_a x)</div>
+                        <div class="text-[11px] text-slate-400">Basis sembarang a > 0</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('exp-natural')" id="btn-exp-natural" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-bolt w-5 text-center text-amber-400"></i>
+                    <div>
+                        <div class="font-semibold">3. Eksponen Asli (e^x)</div>
+                        <div class="text-[11px] text-slate-400">Pertumbuhan kontinu & sigmoid</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('exp-general')" id="btn-exp-general" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-rocket w-5 text-center text-rose-400"></i>
+                    <div>
+                        <div class="font-semibold">4. Eksponen Umum (a^x)</div>
+                        <div class="text-[11px] text-slate-400">Kompleksitas $O(2^n)$ & Kriptografi</div>
+                    </div>
+                </button>
+
+                <div class="pt-2 pb-1 px-3 text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Fitur Interaktif Interaktif</div>
+
+                <button onclick="switchTab('inverse')" id="btn-inverse" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-arrows-split-up-and-left w-5 text-center text-purple-400"></i>
+                    <div>
+                        <div class="font-semibold">Hubungan & Invers (y=x)</div>
+                        <div class="text-[11px] text-slate-400">Refleksi simetris fungsi</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('solver')" id="btn-solver" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-calculator w-5 text-center text-indigo-400"></i>
+                    <div>
+                        <div class="font-semibold">Simulasi Masalah CS</div>
+                        <div class="text-[11px] text-slate-400">Kalkulator terapan CS</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('quiz')" id="btn-quiz" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium transition-all text-left text-slate-300 hover:bg-slate-800/60 hover:text-white">
+                    <i class="fa-solid fa-clipboard-check w-5 text-center text-emerald-400"></i>
+                    <div>
+                        <div class="font-semibold">Kuis Interaktif (5 Soal)</div>
+                        <div class="text-[11px] text-slate-400">Evaluasi pemahaman</div>
+                    </div>
+                </button>
+            </nav>
+
+            <!-- UPI Course Footer Badge -->
+            <div class="p-3 m-3 bg-slate-950/60 border border-slate-800 rounded-xl text-xs text-slate-400 flex items-center gap-3">
+                <i class="fa-solid fa-university text-yellow-500 text-xl"></i>
+                <div>
+                    <div class="font-semibold text-slate-200">Departemen Pend. Ilmu Komputer</div>
+                    <div class="text-[10px]">FPMIPA UPI Bandung</div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Display Area -->
+        <main class="flex-1 overflow-y-auto p-4 lg:p-6 bg-slate-950 flex flex-col gap-6">
+
+            <!-- Global Math Rule Error Validation Banner -->
+            <div id="math-error-banner" class="hidden bg-rose-900/40 border-2 border-rose-500/80 rounded-2xl p-4 text-rose-200 shadow-xl flex items-start gap-3 animate-pulse">
+                <i class="fa-solid fa-triangle-exclamation text-rose-400 text-2xl mt-0.5"></i>
+                <div class="flex-1">
+                    <h4 class="font-bold text-rose-300 text-sm flex items-center gap-2">
+                        <span>Pelanggaran Aturan Matematis Terdeteksi!</span>
+                    </h4>
+                    <p id="math-error-message" class="text-xs mt-1 text-rose-200/90 leading-relaxed">
+                        Nilai input atau basis yang Anda pilih berada di luar domain valid.
+                    </p>
+                </div>
+            </div>
+
+            <!-- TAB 1: INTRO & CS CONTEXT -->
+            <section id="tab-intro" class="tab-content space-y-6">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden shadow-xl">
+                    <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20 mb-3 inline-block">
+                        Landasan Matakuliah Kalkulus I
+                    </span>
+                    <h2 class="text-2xl font-bold text-white mb-2">Fungsi Transenden dalam Ilmu Komputer</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed max-w-4xl">
+                        Fungsi Transenden adalah fungsi yang tidak dapat dinyatakan dalam bentuk persamaan aljabar polinomial terhingga. Dalam dunia Ilmu Komputer, fungsi ini merupakan fondasi dasar untuk mengukur **kompleksitas algoritma**, membangun **pohon keputusan**, memodelkan **fungsi aktivasi pada Jaringan Saraf Tiruan (Deep Learning)**, serta mengamankan enkripsi pada **Kriptografi Modern**.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 hover:border-emerald-500/50 transition">
+                            <div class="text-emerald-400 text-lg font-bold mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-wave-square"></i> Logaritma Asli
+                            </div>
+                            <div class="font-mono text-sm text-slate-200 mb-2">$f(x) = \ln x$</div>
+                            <p class="text-xs text-slate-400">Digunakan dalam analisis entropi informasi Shannon, integrasi numerik, dan analisis algoritma $O(\ln n)$.</p>
+                        </div>
+
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 hover:border-cyan-500/50 transition">
+                            <div class="text-cyan-400 text-lg font-bold mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-sitemap"></i> Logaritma Biner/Umum
+                            </div>
+                            <div class="font-mono text-sm text-slate-200 mb-2">$f(x) = \log_a x$</div>
+                            <p class="text-xs text-slate-400">Menghitung kedalaman struktur data Tree (AVL/Red-Black), panjang bit data, dan Binary Search $O(\log_2 n)$.</p>
+                        </div>
+
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 hover:border-amber-500/50 transition">
+                            <div class="text-amber-400 text-lg font-bold mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-brain"></i> Eksponen Asli
+                            </div>
+                            <div class="font-mono text-sm text-slate-200 mb-2">$f(x) = e^x$</div>
+                            <p class="text-xs text-slate-400">Dasar fungsi aktivasi Neural Network (Sigmoid $\sigma(z) = \frac{1}{1+e^{-z}}$, Softmax) dan teori antrean server.</p>
+                        </div>
+
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/60 hover:border-rose-500/50 transition">
+                            <div class="text-rose-400 text-lg font-bold mb-1 flex items-center gap-2">
+                                <i class="fa-solid fa-key"></i> Eksponen Umum
+                            </div>
+                            <div class="font-mono text-sm text-slate-200 mb-2">$f(x) = a^x$</div>
+                            <p class="text-xs text-slate-400">Analisis batas waktu algoritma NP-Hard $O(2^n)$ dan operasi *Modular Exponentiation* pada kriptografi RSA.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Learning Objectives & Quick Instructions -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-base font-bold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-bullseye text-blue-400"></i>
+                        Petunjuk Penggunaan Simulasi Interaktif
+                    </h3>
+                    <ul class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-300">
+                        <li class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/40 flex items-start gap-2">
+                            <span class="bg-blue-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] flex-shrink-0">1</span>
+                            <span>Gunakan <strong>Sidebar Kiri</strong> untuk memilih fungsi transenden yang ingin dipelajari.</span>
+                        </li>
+                        <li class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/40 flex items-start gap-2">
+                            <span class="bg-blue-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] flex-shrink-0">2</span>
+                            <span>Atur parameter slider ($a$, $x$) pada kanvas interaktif dan perhatikan titik koordinat serta garis singgung turunan.</span>
+                        </li>
+                        <li class="bg-slate-800/40 p-3 rounded-xl border border-slate-700/40 flex items-start gap-2">
+                            <span class="bg-blue-600 text-white w-5 h-5 rounded-full flex items-center justify-center font-bold text-[10px] flex-shrink-0">3</span>
+                            <span>Uji pemahaman Anda dengan menyelesaikan simulasi soal CS dan Kuis 5 Soal di menu akhir.</span>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- WORKBENCH GRAPH & SIMULATION (Used across topics) -->
+            <section id="visual-workbench" class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col space-y-4">
+                
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                    <div>
+                        <h3 id="graph-title" class="text-base font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-chart-area text-blue-400"></i>
+                            Eksplorasi Grafik Interaktif
+                        </h3>
+                        <p id="graph-subtitle" class="text-xs text-slate-400">
+                            Geser slider atau masukkan nilai untuk mengeksplorasi sifat matematika dan grafik.
+                        </p>
+                    </div>
+
+                    <!-- Quick Preset Buttons -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs text-slate-400">Preset Basis ($a$):</span>
+                        <button onclick="setBasePreset(2)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-cyan-300 border border-slate-700">a = 2 (Biner)</button>
+                        <button onclick="setBasePreset(Math.E)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-amber-300 border border-slate-700">a = e (Asli)</button>
+                        <button onclick="setBasePreset(10)" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs text-purple-300 border border-slate-700">a = 10 (Desimal)</button>
+                    </div>
+                </div>
+
+                <!-- Canvas + Controls Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Interactive Controls Panel (1 Col) -->
+                    <div class="space-y-4 bg-slate-950/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
+                        
+                        <div class="space-y-4">
+                            <!-- Target Function Display Badge -->
+                            <div class="p-3 bg-slate-900 rounded-xl border border-slate-700/80 text-center">
+                                <span class="text-xs text-slate-400 block mb-1">Fungsi yang Dievaluasi:</span>
+                                <div id="current-math-formula" class="text-lg font-bold text-blue-400 font-mono">
+                                    $$f(x) = \ln(x)$$
+                                </div>
+                            </div>
+
+                            <!-- Slider Input x -->
+                            <div>
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <label for="slider-x" class="font-medium text-slate-300">Nilai Input ($x$):</label>
+                                    <span id="val-x-display" class="font-mono text-blue-400 font-bold text-sm">2.00</span>
+                                </div>
+                                <input id="slider-x" type="range" min="-3" max="10" step="0.1" value="2" 
+                                       oninput="updateSimulation()" 
+                                       class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                                <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+                                    <span>-3.0</span>
+                                    <span>0.0</span>
+                                    <span>5.0</span>
+                                    <span>10.0</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider Input Base a (Active for Log General & Exp General) -->
+                            <div id="container-base-a">
+                                <div class="flex justify-between items-center text-xs mb-1">
+                                    <label for="slider-a" class="font-medium text-slate-300">Basis ($a$):</label>
+                                    <span id="val-a-display" class="font-mono text-cyan-400 font-bold text-sm">2.00</span>
+                                </div>
+                                <input id="slider-a" type="range" min="-1" max="5" step="0.05" value="2" 
+                                       oninput="updateSimulation()" 
+                                       class="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-cyan-500">
+                                <div class="flex justify-between text-[10px] text-slate-500 mt-0.5">
+                                    <span>-1.0 (Ilegal)</span>
+                                    <span>1.0 (Ilegal)</span>
+                                    <span>e ≈ 2.718</span>
+                                    <span>5.0</span>
+                                </div>
+                            </div>
+
+                            <!-- Feature Toggle Checkboxes -->
+                            <div class="space-y-2 pt-2 border-t border-slate-800 text-xs">
+                                <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                                    <input type="checkbox" id="toggle-tangent" onchange="updateSimulation()" checked class="rounded border-slate-700 bg-slate-900 text-blue-600 focus:ring-0">
+                                    <span>Tampilkan Garis Singgung Turunan $f'(x)$</span>
+                                </label>
+
+                                <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                                    <input type="checkbox" id="toggle-inverse" onchange="updateSimulation()" class="rounded border-slate-700 bg-slate-900 text-purple-600 focus:ring-0">
+                                    <span>Tampilkan Fungsi Invers Pasangan & Garis $y = x$</span>
+                                </label>
+
+                                <label class="flex items-center gap-2 cursor-pointer text-slate-300 hover:text-white">
+                                    <input type="checkbox" id="toggle-grid" onchange="updateSimulation()" checked class="rounded border-slate-700 bg-slate-900 text-slate-600 focus:ring-0">
+                                    <span>Tampilkan Grid Koordinat & Asimtot</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Live Calculation Results Card -->
+                        <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-800 space-y-1 text-xs font-mono">
+                            <div class="text-[11px] font-sans font-semibold text-slate-400 border-b border-slate-800 pb-1 mb-1">
+                                Hash Nilai Evaluasi Real-Time:
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Koordinat (x, y):</span>
+                                <span id="calc-coord" class="text-emerald-400 font-bold">(2.00, 0.69)</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Turunan f'(x):</span>
+                                <span id="calc-derivative" class="text-amber-400 font-bold">0.50</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-400">Status Domain:</span>
+                                <span id="calc-domain-status" class="text-emerald-400 font-bold">VALID</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Canvas Graphics Renderer (2 Cols) -->
+                    <div class="lg:col-span-2 relative bg-slate-950 rounded-xl border border-slate-800 overflow-hidden flex flex-col justify-center items-center min-h-[380px]">
+                        <canvas id="math-canvas" class="w-full h-full cursor-crosshair block"></canvas>
+                        
+                        <!-- Floating Controls Overlay on Canvas -->
+                        <div class="absolute top-3 right-3 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur p-1 rounded-lg border border-slate-800 text-xs">
+                            <button onclick="zoomCanvas(1.2)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200" title="Zoom In">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i>
+                            </button>
+                            <button onclick="zoomCanvas(0.8)" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200" title="Zoom Out">
+                                <i class="fa-solid fa-magnifying-glass-minus"></i>
+                            </button>
+                            <button onclick="resetCanvasZoom()" class="px-2 py-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-200" title="Reset Pandangan">
+                                <i class="fa-solid fa-arrows-to-dot"></i>
+                            </button>
+                        </div>
+
+                        <!-- Canvas Legend Overlay -->
+                        <div class="absolute bottom-3 left-3 bg-slate-900/80 backdrop-blur p-2 rounded-lg border border-slate-800 text-[11px] space-y-1">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-0.5 bg-blue-500 inline-block"></span>
+                                <span class="text-slate-300">Fungsi Utama $f(x)$</span>
+                            </div>
+                            <div id="legend-inverse" class="flex items-center gap-2 hidden">
+                                <span class="w-3 h-0.5 bg-purple-400 inline-block border-t border-dashed border-purple-400"></span>
+                                <span class="text-slate-300">Invers $f^{-1}(x)$ & $y=x$</span>
+                            </div>
+                            <div id="legend-tangent" class="flex items-center gap-2">
+                                <span class="w-3 h-0.5 bg-amber-400 inline-block"></span>
+                                <span class="text-slate-300">Garis Singgung $f'(x)$</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- TOPIC DETAIL EXPLANATIONS (Dynamic tab content below workbench) -->
+            
+            <!-- TOPIC 1: LOGARITMA ASLI (ln x) -->
+            <section id="content-ln" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-emerald-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-wave-square"></i>
+                        1. Fungsi Logaritma Asli ($\ln x$)
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Fungsi logaritma asli didefinisikan sebagai integral dari fungsi $1/t$ dari $1$ hingga $x$:
+                        $$\ln x = \int_{1}^{x} \frac{1}{t} \, dt, \quad \text{untuk } x > 0$$
+                        Basis dari logaritma asli adalah bilangan Euler $e \approx 2.718281828...$, sehingga $\ln x = \log_e x$.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-emerald-400"></i> Sifat-Sifat Aljabar $\ln x$
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300 font-mono">
+                                <li>• $\ln(1) = 0$ dan $\ln(e) = 1$</li>
+                                <li>• $\ln(a \cdot b) = \ln a + \ln b$</li>
+                                <li>• $\ln\left(\frac{a}{b}\right) = \ln a - \ln b$</li>
+                                <li>• $\ln(a^r) = r \cdot \ln a$</li>
+                                <li>• Turunan: $\frac{d}{dx}[\ln x] = \frac{1}{x}$ untuk $x > 0$</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-laptop-code text-cyan-400"></i> Keterkaitan dengan Ilmu Komputer
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300">
+                                <li>• <strong>Analisis Algoritma:</strong> Digunakan saat menghitung turunan laju pertumbuhan kompleksitas waktu algoritma secara kontinu.</li>
+                                <li>• <strong>Teori Informasi Shannon:</strong> Entropi informasi didefinisikan dengan $\ln(P(x))$ untuk mengukur tingkat ketidakpastian data.</li>
+                                <li>• <strong>Integrasi Numerik CS:</strong> Luas di bawah kurva $1/x$ sering ditemui pada estimasi performa memori dan pemrosesan sinyal digital.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 2: LOGARITMA UMUM (log_a x) -->
+            <section id="content-log" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-chart-line"></i>
+                        2. Fungsi Logaritma Umum ($\log_a x$)
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Fungsi logaritma umum dengan basis $a$ (di mana $a > 0$ dan $a \neq 1$) didefinisikan sebagai invers dari fungsi eksponen umum $a^y = x$:
+                        $$\log_a x = y \iff a^y = x$$
+                        Menggunakan sifat ganti basis (*change of base formula*), logaritma umum dapat dihubungkan langsung dengan logaritma asli:
+                        $$\log_a x = \frac{\ln x}{\ln a}$$
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-square-root-variable text-cyan-400"></i> Sifat & Turunan $\log_a x$
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300 font-mono">
+                                <li>• $\log_a(1) = 0$ dan $\log_a(a) = 1$</li>
+                                <li>• Basis Biner (CS): $\lg x = \log_2 x$</li>
+                                <li>• Turunan: $\frac{d}{dx}[\log_a x] = \frac{1}{x \ln a}$</li>
+                                <li>• Jika $a > 1$, grafik naik monoton</li>
+                                <li>• Jika $0 < a < 1$, grafik turun monoton</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-network-wired text-emerald-400"></i> Keterkaitan dengan Ilmu Komputer
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300">
+                                <li>• <strong>Binary Search & Tree Height:</strong> Algoritma *Binary Search* membagi ruang pencarian menjadi setengahnya di setiap langkah, memicu kompleksitas $O(\log_2 n)$.</li>
+                                <li>• <strong>Panjang Bit Representasi:</strong> Jumlah bit yang diperlukan untuk menyimpan bilangan bulat $N$ adalah $\lfloor \log_2 N \rfloor + 1$.</li>
+                                <li>• <strong>Struktur Data Terseimbang:</strong> Pohon pencarian biner (AVL, Red-Black) memiliki tinggi maksimum terbatasi $O(\log_2 n)$.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 3: EKSPONEN ASLI (e^x) -->
+            <section id="content-exp-natural" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-amber-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i>
+                        3. Fungsi Eksponen Asli ($e^x$)
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Fungsi eksponen asli $f(x) = e^x$ atau $\exp(x)$ adalah fungsi invers dari logaritma asli $\ln x$. Karakteristik paling istimewa dari fungsi ini dalam Kalkulus adalah turunan dari $e^x$ adalah dirinya sendiri:
+                        $$\frac{d}{dx}[e^x] = e^x$$
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-infinity text-amber-400"></i> Sifat Utama $e^x$
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300 font-mono">
+                                <li>• $e^0 = 1$</li>
+                                <li>• $e^a \cdot e^b = e^{a+b}$</li>
+                                <li>• $\frac{e^a}{e^b} = e^{a-b}$</li>
+                                <li>• $(e^a)^b = e^{a \cdot b}$</li>
+                                <li>• Domain: $(-\infty, \infty)$, Range: $(0, \infty)$</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-microchip text-rose-400"></i> Keterkaitan dengan Ilmu Komputer
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300">
+                                <li>• <strong>Artificial Neural Networks:</strong> Fungsi aktivasi Sigmoid $\sigma(z) = \frac{1}{1 + e^{-z}}$ dan Softmax menggunakan $e^z$ untuk memetakan nilai ke dalam rentang probabilitas $(0,1)$.</li>
+                                <li>• <strong>Peluruhan Memori Cache:</strong> Memodelkan *decay rate* keberadaan data di cache memori berdasarkan waktu tidak diakses.</li>
+                                <li>• <strong>Teori Antrean Server (Queueing Theory):</strong> Distribusi eksponensial menggambarkan waktu antar kedatangan *request* pada server web.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 4: EKSPONEN UMUM (a^x) -->
+            <section id="content-exp-general" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-rose-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-rocket"></i>
+                        4. Fungsi Eksponen Umum ($a^x$)
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Untuk $a > 0$ dan $a \neq 1$, fungsi eksponen umum didefinisikan sebagai:
+                        $$a^x = e^{x \ln a}$$
+                        Turunan dari fungsi eksponen umum menyertakan faktor pengali $\ln a$:
+                        $$\frac{d}{dx}[a^x] = a^x \ln a$$
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-gears text-rose-400"></i> Sifat & Karakteristik $a^x$
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300 font-mono">
+                                <li>• $a^0 = 1$ untuk semua $a \neq 0$</li>
+                                <li>• Jika $a = 2$, $f(x) = 2^x$ (Basis Utama Biner)</li>
+                                <li>• $a^{x+y} = a^x \cdot a^y$</li>
+                                <li>• Turunan: $\frac{d}{dx}[a^x] = a^x \ln a$</li>
+                                <li>• Asimtot Datar: Garis $y = 0$ (Sumbu-X)</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-slate-700/60">
+                            <h4 class="font-bold text-slate-200 text-sm mb-2 flex items-center gap-2">
+                                <i class="fa-solid fa-lock text-amber-400"></i> Keterkaitan dengan Ilmu Komputer
+                            </h4>
+                            <ul class="text-xs space-y-1.5 text-slate-300">
+                                <li>• <strong>Analisis Kompleksitas Algoritma NP-Hard:</strong> Algoritma pencarian *brute-force* (misal Traveling Salesperson) memiliki kompleksitas waktu $O(2^n)$ yang tumbuh sangat drastis.</li>
+                                <li>• <strong>Kriptografi Asimetris:</strong> Protokol RSA dan Diffie-Hellman mengandalkan kepraktisan komputasi eksponensial modular $a^b \pmod n$.</li>
+                                <li>• <strong>Pertumbuhan Kombinatorial:</strong> Menghitung jumlah kemungkinan keadaan (*state space*) sistem sakelar biner $2^N$.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 5: HUBUNGAN & INVERS -->
+            <section id="content-inverse" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-purple-400 mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-split-up-and-left"></i>
+                        Hubungan Antar-Elemen & Sifat Invers
+                    </h3>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                        Fungsi logaritma dan eksponen merupakan **pasangan invers** satu sama lain. Secara visual pada bidang Kartesius, grafik pasangan invers merupakan pencerminan sempurna terhadap garis diagonal $y = x$.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-purple-500/30">
+                            <h4 class="font-bold text-purple-300 text-sm mb-2">Pasangan Asli ($e^x$ & $\ln x$)</h4>
+                            <p class="text-xs text-slate-300 mb-2">
+                                $$\ln(e^x) = x \quad \text{dan} \quad e^{\ln x} = x \quad (x > 0)$$
+                            </p>
+                            <p class="text-xs text-slate-400">
+                                Titik $(x, y)$ pada kurva $y = e^x$ dicerminkan tepat menjadi titik $(y, x)$ pada kurva $y = \ln x$.
+                            </p>
+                        </div>
+
+                        <div class="bg-slate-800/60 p-4 rounded-xl border border-cyan-500/30">
+                            <h4 class="font-bold text-cyan-300 text-sm mb-2">Pasangan Umum ($a^x$ & $\log_a x$)</h4>
+                            <p class="text-xs text-slate-300 mb-2">
+                                $$\log_a(a^x) = x \quad \text{dan} \quad a^{\log_a x} = x \quad (x > 0)$$
+                            </p>
+                            <p class="text-xs text-slate-400">
+                                Domain $a^x$ adalah $(-\infty, \infty)$ yang menjadi Range dari $\log_a x$. Range $a^x$ adalah $(0, \infty)$ yang menjadi Domain dari $\log_a x$.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 6: CS PROBLEM SOLVER SIMULATION -->
+            <section id="content-solver" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    <h3 class="text-xl font-bold text-indigo-400 mb-2 flex items-center gap-2">
+                        <i class="fa-solid fa-calculator"></i>
+                        Simulasi Penyelesaian Masalah Terapan Ilmu Komputer
+                    </h3>
+                    <p class="text-xs text-slate-400 mb-6">
+                        Pilih skenario kasus nyata Ilmu Komputer di bawah ini untuk mensimulasikan perhitungan berbasis fungsi transenden.
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        
+                        <!-- Case 1: Binary Search Time -->
+                        <div class="bg-slate-800/50 p-5 rounded-2xl border border-slate-700/80 space-y-3">
+                            <div class="flex items-center gap-2 text-cyan-400 font-bold text-sm">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                Skenario 1: Estimasi Operasi Binary Search
+                            </div>
+                            <p class="text-xs text-slate-300">
+                                Hitung jumlah maksimum perbandingan yang diperlukan untuk mencari elemen dalam array terurut dengan ukuran $N$ elemen ($O(\log_2 N)$).
+                            </p>
+
+                            <div class="space-y-2">
+                                <label class="text-xs text-slate-400 block">Jumlah Elemen Array ($N$):</label>
+                                <input id="cs-input-n" type="number" value="1048576" min="1" step="1" oninput="solveCSProblem1()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono text-cyan-300 focus:outline-none focus:border-cyan-500">
+                            </div>
+
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                                <div class="text-slate-400">Hasil Perhitungan:</div>
+                                <div>• Langkah Maksimal: <span id="cs-res-steps" class="text-cyan-400 font-bold">20</span> langkah</div>
+                                <div>• Rumus: $\lceil \log_2(N) \rceil$</div>
+                            </div>
+                        </div>
+
+                        <!-- Case 2: Neural Network Sigmoid Activation -->
+                        <div class="bg-slate-800/50 p-5 rounded-2xl border border-slate-700/80 space-y-3">
+                            <div class="flex items-center gap-2 text-amber-400 font-bold text-sm">
+                                <i class="fa-solid fa-brain"></i>
+                                Skenario 2: Aktivasi Neuron Sigmoid ($\sigma(z)$)
+                            </div>
+                            <p class="text-xs text-slate-300">
+                                Hitung nilai output probabilitas dan turunan $\sigma'(z)$ pada layer Artificial Neural Network dari weighted input $z$.
+                            </p>
+
+                            <div class="space-y-2">
+                                <label class="text-xs text-slate-400 block">Nilai Weighted Input ($z$):</label>
+                                <input id="cs-input-z" type="number" value="1.5" step="0.1" oninput="solveCSProblem2()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-sm font-mono text-amber-300 focus:outline-none focus:border-amber-500">
+                            </div>
+
+                            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800 text-xs font-mono space-y-1">
+                                <div class="text-slate-400">Hasil Aktivasi:</div>
+                                <div>• Output $\sigma(z) = \frac{1}{1+e^{-z}}$: <span id="cs-res-sigmoid" class="text-amber-400 font-bold">0.81757</span></div>
+                                <div>• Gradient $\sigma'(z) = \sigma(z)(1-\sigma(z))$: <span id="cs-res-grad" class="text-amber-400 font-bold">0.14915</span></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TOPIC 7: INTERACTIVE QUIZ (5 QUESTIONS) -->
+            <section id="content-quiz" class="topic-explanation hidden space-y-4">
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                    
+                    <!-- Quiz Header & Score Tracker -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-bold text-emerald-400 flex items-center gap-2">
+                                <i class="fa-solid fa-clipboard-question"></i>
+                                Kuis Interaktif Fungsi Transenden
+                            </h3>
+                            <p class="text-xs text-slate-400">
+                                Evaluasi pemahaman Anda dalam materi Fungsi Transenden Kalkulus terapan Ilmu Komputer (5 Soal).
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-slate-950 px-4 py-2 rounded-xl border border-slate-800">
+                            <div class="text-center">
+                                <span class="text-[10px] text-slate-500 uppercase block">Skor Anda</span>
+                                <span id="quiz-score-display" class="text-xl font-bold font-mono text-emerald-400">0 / 100</span>
+                            </div>
+                            <button onclick="resetQuiz()" class="px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-lg border border-slate-700 transition">
+                                <i class="fa-solid fa-arrows-rotate"></i> Ulangi Kuis
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Questions Container -->
+                    <div id="quiz-questions-list" class="space-y-6">
+                        <!-- Rendered by JS dynamically -->
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- JavaScript Application Engine -->
+    <script>
+        // Global Simulation State
+        const state = {
+            currentTab: 'intro',
+            functionType: 'ln', // 'ln', 'log', 'exp-natural', 'exp-general'
+            x: 2.0,
+            a: 2.0,
+            showTangent: true,
+            showInverse: false,
+            showGrid: true,
+            zoom: 1.0,
+            panX: 0,
+            panY: 0
+        };
+
+        // DOM Element Cache
+        const canvas = document.getElementById('math-canvas');
+        const ctx = canvas.getContext('2d');
+        const mathErrorBanner = document.getElementById('math-error-banner');
+        const mathErrorMessage = document.getElementById('math-error-message');
+
+        // Quiz Questions Data Structure (5 Contextual CS Questions)
+        const quizData = [
+            {
+                id: 1,
+                topic: "Logaritma Asli",
+                question: "Sebuah algoritma memori memiliki fungsi laju pertumbuhan kompleksitas waktu $T(n) = n \cdot \ln(n)$. Berapakah turunan pertama $T'(n)$ terhadap $n$?",
+                options: [
+                    "\\ln(n) + 1",
+                    "\\frac{1}{n}",
+                    "\\ln(n)",
+                    "\\frac{\\ln(n)}{n}"
+                ],
+                correct: 0,
+                explanation: "Menggunakan aturan hasil kali turunan $(u \\cdot v)' = u'v + uv'$: <br>$$T'(n) = \\frac{d}{dn}(n) \\cdot \\ln(n) + n \\cdot \\frac{d}{dn}(\\ln n) = 1 \\cdot \\ln(n) + n \\cdot \\frac{1}{n} = \\ln(n) + 1$$"
+            },
+            {
+                id: 2,
+                topic: "Logaritma Umum",
+                question: "Dalam struktur data AVL Tree, tinggi maksimum pohon untuk $N$ elemen dibatasi sekitar $H(N) \\approx 1.44 \\log_2(N)$. Jika diketahui $\\ln N = 6.93$ dan $\\ln 2 \\approx 0.693$, berapakah perkiraan tinggi $H(N)$?",
+                options: [
+                    "H \\approx 14.4",
+                    "H \\approx 7.2",
+                    "H \\approx 28.8",
+                    "H \\approx 10.0"
+                ],
+                correct: 0,
+                explanation: "Menggunakan rumus ganti basis logaritma $\\log_2 N = \\frac{\\ln N}{\\ln 2} = \\frac{6.93}{0.693} = 10$.<br>Maka tinggi $H(N) \\approx 1.44 \\times 10 = 14.4$."
+            },
+            {
+                id: 3,
+                topic: "Eksponen Asli",
+                question: "Fungsi aktivasi Sigmoid pada Artificial Neural Network didefinisikan sebagai $\\sigma(z) = \\frac{1}{1 + e^{-z}}$. Berapakah nilai turunan $\\sigma'(z)$ saat nilai input $z = 0$?",
+                options: [
+                    "0.25",
+                    "0.50",
+                    "1.00",
+                    "0.00"
+                ],
+                correct: 0,
+                explanation: "Turunan dari Sigmoid adalah $\\sigma'(z) = \\sigma(z)(1 - \\sigma(z))$. Pada $z = 0$, nilai $\\sigma(0) = \\frac{1}{1 + e^0} = \\frac{1}{2} = 0.5$.<br>Sehingga $\\sigma'(0) = 0.5 \\times (1 - 0.5) = 0.25$."
+            },
+            {
+                id: 4,
+                topic: "Eksponen Umum",
+                question: "Algoritma pencarian *brute-force* untuk NP-Hard Problem memiliki jumlah operasi $f(n) = 2^n$. Jika ukuran masalah bertambah dari $n$ menjadi $n + 3$, berapa kali lipat peningkatan jumlah operasi yang terjadi?",
+                options: [
+                    "8 kali lipat",
+                    "3 kali lipat",
+                    "6 kali lipat",
+                    "2 kali lipat"
+                ],
+                correct: 0,
+                explanation: "Menggunakan sifat eksponen $a^{x+y} = a^x \\cdot a^y$: <br>$$f(n+3) = 2^{n+3} = 2^n \\cdot 2^3 = 8 \\cdot 2^n = 8 \\cdot f(n)$$"
+            },
+            {
+                id: 5,
+                topic: "Sifat Invers",
+                question: "Manakah fungsi invers $f^{-1}(y)$ dari fungsi enkripsi kunci publik $f(x) = e^{3x + 1} - 2$ untuk $x > -1/3$?",
+                options: [
+                    "f^{-1}(y) = \\frac{\\ln(y + 2) - 1}{3}",
+                    "f^{-1}(y) = \\frac{e^{y+2} + 1}{3}",
+                    "f^{-1}(y) = 3\\ln(y - 2) + 1",
+                    "f^{-1}(y) = \\frac{\\ln(y - 2) + 1}{3}"
+                ],
+                correct: 0,
+                explanation: "Misalkan $y = e^{3x+1} - 2 \\implies y + 2 = e^{3x+1}$.<br>Ambil logaritma asli di kedua sisi: $\\ln(y+2) = 3x + 1$.<br>Maka $3x = \\ln(y+2) - 1 \\implies x = \\frac{\\ln(y+2) - 1}{3}$."
+            }
+        ];
+
+        // Initialization on Load
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            renderQuiz();
+            solveCSProblem1();
+            solveCSProblem2();
+            updateSimulation();
+            triggerMathRender();
+        });
+
+        // Trigger KaTeX math rendering
+        function triggerMathRender() {
+            setTimeout(() => {
+                if (window.renderMathInElement) {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false},
+                            {left: '\\(', right: '\\)', display: false},
+                            {left: '\\[', right: '\\]', display: true}
+                        ],
+                        throwOnError: false
+                    });
+                }
+            }, 50);
+        }
+
+        // Navigation Tab Switcher
+        function switchTab(tabId) {
+            state.currentTab = tabId;
+
+            // Highlight sidebar button
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
+                btn.classList.add('text-slate-300');
+            });
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-600/20', 'text-blue-400', 'border', 'border-blue-500/30');
+                activeBtn.classList.remove('text-slate-300');
+            }
+
+            // Map topic tab to function type
+            if (['ln', 'log', 'exp-natural', 'exp-general'].includes(tabId)) {
+                state.functionType = tabId;
+                document.getElementById('visual-workbench').classList.remove('hidden');
+            } else if (tabId === 'inverse') {
+                document.getElementById('visual-workbench').classList.remove('hidden');
+                document.getElementById('toggle-inverse').checked = true;
+            } else {
+                // For Intro, Solver, Quiz: hide workbench or keep visible as reference
+                if (tabId === 'intro' || tabId === 'quiz' || tabId === 'solver') {
+                    document.getElementById('visual-workbench').classList.add('hidden');
+                } else {
+                    document.getElementById('visual-workbench').classList.remove('hidden');
+                }
+            }
+
+            // Toggle topic explanation sections
+            document.querySelectorAll('.topic-explanation, #tab-intro').forEach(el => el.classList.add('hidden'));
+            const targetContent = document.getElementById(`content-${tabId}`) || document.getElementById(`tab-${tabId}`);
+            if (targetContent) {
+                targetContent.classList.remove('hidden');
+            }
+
+            updateSimulation();
+            triggerMathRender();
+        }
+
+        // Canvas Sizing
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            canvas.width = container.clientWidth;
+            canvas.height = Math.max(380, container.clientHeight);
+            updateSimulation();
+        }
+
+        function zoomCanvas(factor) {
+            state.zoom *= factor;
+            state.zoom = Math.max(0.4, Math.min(3.0, state.zoom));
+            updateSimulation();
+        }
+
+        function resetCanvasZoom() {
+            state.zoom = 1.0;
+            state.panX = 0;
+            state.panY = 0;
+            updateSimulation();
+        }
+
+        function setBasePreset(val) {
+            state.a = val;
+            document.getElementById('slider-a').value = val;
+            updateSimulation();
+        }
+
+        // Main Simulation Engine Update
+        function updateSimulation() {
+            // Read UI Sliders
+            state.x = parseFloat(document.getElementById('slider-x').value);
+            state.a = parseFloat(document.getElementById('slider-a').value);
+            state.showTangent = document.getElementById('toggle-tangent').checked;
+            state.showInverse = document.getElementById('toggle-inverse').checked;
+            state.showGrid = document.getElementById('toggle-grid').checked;
+
+            // Display UI Sliders Value
+            document.getElementById('val-x-display').textContent = state.x.toFixed(2);
+            document.getElementById('val-a-display').textContent = state.a.toFixed(2);
+
+            // Toggle Base 'a' Container visibility based on function type
+            const baseContainer = document.getElementById('container-base-a');
+            if (state.functionType === 'ln' || state.functionType === 'exp-natural') {
+                baseContainer.classList.add('opacity-40', 'pointer-events-none');
+            } else {
+                baseContainer.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            // Update Math Formula LaTeX Header Badge
+            const formulaBadge = document.getElementById('current-math-formula');
+            let formulaLatex = "";
+            let titleText = "";
+            let subtitleText = "";
+
+            if (state.functionType === 'ln') {
+                formulaLatex = "$$f(x) = \\ln(x)$$";
+                titleText = "Fungsi Logaritma Asli (ln x)";
+                subtitleText = "Basis e ≈ 2.71828. Domain: x > 0. Range: (-∞, ∞).";
+            } else if (state.functionType === 'log') {
+                formulaLatex = `$$f(x) = \\log_{${state.a.toFixed(2)}}(x)$$`;
+                titleText = `Fungsi Logaritma Umum (log_${state.a.toFixed(2)} x)`;
+                subtitleText = "Syarat basis: a > 0 dan a ≠ 1. Domain: x > 0.";
+            } else if (state.functionType === 'exp-natural') {
+                formulaLatex = "$$f(x) = e^x$$";
+                titleText = "Fungsi Eksponen Asli (e^x)";
+                subtitleText = "Invers dari ln x. Domain: (-∞, ∞). Range: (0, ∞).";
+            } else if (state.functionType === 'exp-general') {
+                formulaLatex = `$$f(x) = (${state.a.toFixed(2)})^x$$`;
+                titleText = `Fungsi Eksponen Umum (${state.a.toFixed(2)}^x)`;
+                subtitleText = "Syarat basis: a > 0 dan a ≠ 1. Domain: (-∞, ∞).";
+            }
+
+            formulaBadge.innerHTML = formulaLatex;
+            document.getElementById('graph-title').innerHTML = `<i class="fa-solid fa-chart-area text-blue-400"></i> Eksplorasi: ${titleText}`;
+            document.getElementById('graph-subtitle').textContent = subtitleText;
+
+            // Perform Math Validation Checks
+            let isMathError = false;
+            let errorMsg = "";
+
+            // Check logarithmic domain (x > 0)
+            if ((state.functionType === 'ln' || state.functionType === 'log') && state.x <= 0) {
+                isMathError = true;
+                errorMsg = `<strong>Aturan Terlanggar:</strong> Fungsi logaritma tidak terdefinisi untuk $x \\le 0$ ($x = ${state.x.toFixed(2)}$). Nilai $x$ harus positif ($x > 0$).`;
+            }
+
+            // Check general log/exp base rules (a > 0 and a != 1)
+            if ((state.functionType === 'log' || state.functionType === 'exp-general')) {
+                if (state.a <= 0) {
+                    isMathError = true;
+                    errorMsg = `<strong>Aturan Terlanggar:</strong> Basis $a$ harus positif ($a > 0$). Nilai basis saat ini adalah $a = ${state.a.toFixed(2)}$.`;
+                } else if (Math.abs(state.a - 1.0) < 0.01) {
+                    isMathError = true;
+                    errorMsg = `<strong>Aturan Terlanggar:</strong> Basis $a$ tidak boleh bernilai 1 ($a \\neq 1$). Jika $a=1$, logaritma memicu pembagian nol $(\\ln 1 = 0)$ dan eksponen menjadi fungsi konstan.`;
+                }
+            }
+
+            // Show or Hide Error Banner
+            if (isMathError) {
+                mathErrorBanner.classList.remove('hidden');
+                mathErrorMessage.innerHTML = errorMsg;
+                document.getElementById('calc-domain-status').textContent = "ILEGAL / ERROR";
+                document.getElementById('calc-domain-status').className = "text-rose-400 font-bold";
+            } else {
+                mathErrorBanner.classList.add('hidden');
+                document.getElementById('calc-domain-status').textContent = "VALID";
+                document.getElementById('calc-domain-status').className = "text-emerald-400 font-bold";
+            }
+
+            // Calculate Evaluated Y and Derivative Derivative f'(x)
+            let yVal = NaN;
+            let slope = NaN;
+
+            if (!isMathError) {
+                if (state.functionType === 'ln') {
+                    yVal = Math.log(state.x);
+                    slope = 1 / state.x;
+                } else if (state.functionType === 'log') {
+                    yVal = Math.log(state.x) / Math.log(state.a);
+                    slope = 1 / (state.x * Math.log(state.a));
+                } else if (state.functionType === 'exp-natural') {
+                    yVal = Math.exp(state.x);
+                    slope = Math.exp(state.x);
+                } else if (state.functionType === 'exp-general') {
+                    yVal = Math.pow(state.a, state.x);
+                    slope = Math.pow(state.a, state.x) * Math.log(state.a);
+                }
+            }
+
+            // Update UI Numerical Hash Results
+            document.getElementById('calc-coord').textContent = isNaN(yVal) ? "Tidak Terdefinisi" : `(${state.x.toFixed(2)}, ${yVal.toFixed(2)})`;
+            document.getElementById('calc-derivative').textContent = isNaN(slope) ? "N/A" : slope.toFixed(4);
+
+            // Toggle Canvas Legend for Inverse
+            document.getElementById('legend-inverse').style.display = state.showInverse ? 'flex' : 'none';
+
+            // Draw to Canvas
+            drawGraph(yVal, slope, isMathError);
+            triggerMathRender();
+        }
+
+        // Canvas Rendering Function
+        function drawGraph(yVal, slope, isMathError) {
+            const width = canvas.width;
+            const height = canvas.height;
+
+            // Clear Background
+            ctx.fillStyle = "#020617"; // slate-950
+            ctx.fillRect(0, 0, width, height);
+
+            // Coordinate System Mapping Parameters
+            const scale = 35 * state.zoom; // pixels per unit
+            const originX = width / 2 + state.panX;
+            const originY = height / 2 + state.panY;
+
+            // Helper conversion functions: Math -> Canvas Pixels
+            const toPxX = (x) => originX + x * scale;
+            const toPxY = (y) => originY - y * scale;
+            const toMathX = (px) => (px - originX) / scale;
+
+            // 1. Draw Grid Lines & Axes
+            if (state.showGrid) {
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "#1e293b"; // slate-800
+                ctx.fillStyle = "#64748b"; // slate-500
+                ctx.font = "10px monospace";
+
+                const xMin = Math.floor(toMathX(0));
+                const xMax = Math.ceil(toMathX(width));
+                const yMin = Math.floor((originY - height) / scale);
+                const yMax = Math.ceil(originY / scale);
+
+                // Vertical Grid Lines
+                for (let x = xMin; x <= xMax; x++) {
+                    const px = toPxX(x);
+                    ctx.beginPath();
+                    ctx.moveTo(px, 0);
+                    ctx.lineTo(px, height);
+                    ctx.stroke();
+
+                    if (x !== 0) {
+                        ctx.fillText(x.toString(), px - 5, originY + 12);
+                    }
+                }
+
+                // Horizontal Grid Lines
+                for (let y = yMin; y <= yMax; y++) {
+                    const py = toPxY(y);
+                    ctx.beginPath();
+                    ctx.moveTo(0, py);
+                    ctx.lineTo(width, py);
+                    ctx.stroke();
+
+                    if (y !== 0) {
+                        ctx.fillText(y.toString(), originX + 5, py + 3);
+                    }
+                }
+            }
+
+            // Draw Main X & Y Axes
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#475569"; // slate-600
+            
+            // X Axis
+            ctx.beginPath();
+            ctx.moveTo(0, originY);
+            ctx.lineTo(width, originY);
+            ctx.stroke();
+
+            // Y Axis
+            ctx.beginPath();
+            ctx.moveTo(originX, 0);
+            ctx.lineTo(originX, height);
+            ctx.stroke();
+
+            // Axis Arrow Labels
+            ctx.fillStyle = "#94a3b8";
+            ctx.font = "12px sans-serif";
+            ctx.fillText("X", width - 15, originY - 8);
+            ctx.fillText("Y", originX + 8, 15);
+
+            // 2. Draw Inverse Reflection Line (y = x) if enabled
+            if (state.showInverse) {
+                ctx.lineWidth = 1.5;
+                ctx.strokeStyle = "#a855f7"; // purple-500
+                ctx.setLineDash([6, 6]);
+                ctx.beginPath();
+                ctx.moveTo(toPxX(-15), toPxY(-15));
+                ctx.lineTo(toPxX(15), toPxY(15));
+                ctx.stroke();
+                ctx.setLineDash([]); // Reset dash
+            }
+
+            // 3. Draw Invalid Math Region Highlight (e.g. x <= 0 for log)
+            if (state.functionType === 'ln' || state.functionType === 'log') {
+                const zeroPx = toPxX(0);
+                ctx.fillStyle = "rgba(225, 29, 72, 0.12)"; // Red tint
+                ctx.fillRect(0, 0, zeroPx, height);
+                
+                // Draw vertical asymptote line x = 0
+                ctx.strokeStyle = "#f43f5e";
+                ctx.lineWidth = 2;
+                ctx.setLineDash([4, 4]);
+                ctx.beginPath();
+                ctx.moveTo(zeroPx, 0);
+                ctx.lineTo(zeroPx, height);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // Helper to compute main target function f(x)
+            const evalF = (xVal) => {
+                if (state.functionType === 'ln') return Math.log(xVal);
+                if (state.functionType === 'log') return Math.log(xVal) / Math.log(state.a);
+                if (state.functionType === 'exp-natural') return Math.exp(xVal);
+                if (state.functionType === 'exp-general') return Math.pow(state.a, xVal);
+                return NaN;
+            };
+
+            // Helper to compute inverse function f^-1(x)
+            const evalInverseF = (xVal) => {
+                if (state.functionType === 'ln') return Math.exp(xVal);
+                if (state.functionType === 'log') return Math.pow(state.a, xVal);
+                if (state.functionType === 'exp-natural') return Math.log(xVal);
+                if (state.functionType === 'exp-general') return Math.log(xVal) / Math.log(state.a);
+                return NaN;
+            };
+
+            // 4. Plot Main Function Curve f(x)
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = "#3b82f6"; // blue-500
+            ctx.beginPath();
+
+            let started = false;
+            for (let px = 0; px <= width; px += 2) {
+                const xValCurve = toMathX(px);
+                const yValCurve = evalF(xValCurve);
+
+                if (!isNaN(yValCurve) && isFinite(yValCurve)) {
+                    const py = toPxY(yValCurve);
+                    if (!started) {
+                        ctx.moveTo(px, py);
+                        started = true;
+                    } else {
+                        ctx.lineTo(px, py);
+                    }
+                } else {
+                    started = false;
+                }
+            }
+            ctx.stroke();
+
+            // 5. Plot Inverse Function Curve f^-1(x) if enabled
+            if (state.showInverse) {
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = "#c084fc"; // purple-400
+                ctx.beginPath();
+
+                let invStarted = false;
+                for (let px = 0; px <= width; px += 2) {
+                    const xValCurve = toMathX(px);
+                    const yValCurve = evalInverseF(xValCurve);
+
+                    if (!isNaN(yValCurve) && isFinite(yValCurve)) {
+                        const py = toPxY(yValCurve);
+                        if (!invStarted) {
+                            ctx.moveTo(px, py);
+                            invStarted = true;
+                        } else {
+                            ctx.lineTo(px, py);
+                        }
+                    } else {
+                        invStarted = false;
+                    }
+                }
+                ctx.stroke();
+            }
+
+            // 6. Draw Tangent Line f'(x) and Current Coordinate Point
+            if (!isMathError && !isNaN(yVal) && isFinite(yVal)) {
+                const pxTarget = toPxX(state.x);
+                const pyTarget = toPxY(yVal);
+
+                // Draw Tangent Line
+                if (state.showTangent && !isNaN(slope)) {
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeStyle = "#f59e0b"; // amber-500
+
+                    const deltaX = 4; // units left and right
+                    const x1 = state.x - deltaX;
+                    const y1 = yVal - slope * deltaX;
+                    const x2 = state.x + deltaX;
+                    const y2 = yVal + slope * deltaX;
+
+                    ctx.beginPath();
+                    ctx.moveTo(toPxX(x1), toPxY(y1));
+                    ctx.lineTo(toPxX(x2), toPxY(y2));
+                    ctx.stroke();
+                }
+
+                // Draw Dropline to Axes
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "#64748b";
+                ctx.setLineDash([3, 3]);
+
+                // Line to X-axis
+                ctx.beginPath();
+                ctx.moveTo(pxTarget, pyTarget);
+                ctx.lineTo(pxTarget, originY);
+                ctx.stroke();
+
+                // Line to Y-axis
+                ctx.beginPath();
+                ctx.moveTo(pxTarget, pyTarget);
+                ctx.lineTo(originX, pyTarget);
+                ctx.stroke();
+                ctx.setLineDash([]);
+
+                // Target Point Highlight Outer Circle
+                ctx.fillStyle = "#3b82f6";
+                ctx.beginPath();
+                ctx.arc(pxTarget, pyTarget, 7, 0, 2 * Math.PI);
+                ctx.fill();
+
+                ctx.fillStyle = "#ffffff";
+                ctx.beginPath();
+                ctx.arc(pxTarget, pyTarget, 3, 0, 2 * Math.PI);
+                ctx.fill();
+            }
+        }
+
+        // CS Problem Solver Scenario 1
+        function solveCSProblem1() {
+            const nVal = parseFloat(document.getElementById('cs-input-n').value) || 1;
+            const steps = Math.ceil(Math.log2(Math.max(1, nVal)));
+            document.getElementById('cs-res-steps').textContent = steps.toLocaleString();
+        }
+
+        // CS Problem Solver Scenario 2
+        function solveCSProblem2() {
+            const zVal = parseFloat(document.getElementById('cs-input-z').value) || 0;
+            const sigmoid = 1 / (1 + Math.exp(-zVal));
+            const grad = sigmoid * (1 - sigmoid);
+            document.getElementById('cs-res-sigmoid').textContent = sigmoid.toFixed(5);
+            document.getElementById('cs-res-grad').textContent = grad.toFixed(5);
+        }
+
+        // Render Interactive Quiz
+        function renderQuiz() {
+            const container = document.getElementById('quiz-questions-list');
+            container.innerHTML = "";
+
+            quizData.forEach((q, idx) => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-800/40 p-5 rounded-2xl border border-slate-700/60 space-y-3";
+                
+                let optionsHtml = "";
+                q.options.forEach((opt, optIdx) => {
+                    optionsHtml += `
+                        <label class="flex items-center gap-3 p-3 rounded-xl bg-slate-900/60 border border-slate-800 hover:border-blue-500/50 cursor-pointer transition">
+                            <input type="radio" name="quiz-q-${q.id}" value="${optIdx}" onchange="evaluateQuiz()" class="text-blue-600 focus:ring-0">
+                            <span class="text-xs text-slate-200 font-mono">$${opt}$</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-400 border border-blue-500/20 font-semibold">
+                            Soal ${idx + 1} • ${q.topic}
+                        </span>
+                        <span id="quiz-status-${q.id}" class="font-semibold text-slate-500">Belum Dijawab</span>
+                    </div>
+
+                    <p class="text-sm text-slate-100 font-medium leading-relaxed">${q.question}</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2 pt-1">
+                        ${optionsHtml}
+                    </div>
+
+                    <div id="quiz-explain-${q.id}" class="hidden p-3 rounded-xl bg-slate-950 border text-xs leading-relaxed space-y-1">
+                        <div class="font-bold text-slate-300">Pembahasan & Solusi:</div>
+                        <div class="text-slate-400">${q.explanation}</div>
+                    </div>
+                `;
+
+                container.appendChild(card);
+            });
+
+            triggerMathRender();
+        }
+
+        // Evaluate Quiz Answers
+        function evaluateQuiz() {
+            let correctCount = 0;
+
+            quizData.forEach(q => {
+                const selected = document.querySelector(`input[name="quiz-q-${q.id}"]:checked`);
+                const statusSpan = document.getElementById(`quiz-status-${q.id}`);
+                const explainBox = document.getElementById(`quiz-explain-${q.id}`);
+
+                if (selected) {
+                    const val = parseInt(selected.value);
+                    explainBox.classList.remove('hidden');
+
+                    if (val === q.correct) {
+                        correctCount++;
+                        statusSpan.textContent = "BENAR ✓";
+                        statusSpan.className = "font-bold text-emerald-400";
+                        explainBox.className = "p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs leading-relaxed space-y-1";
+                    } else {
+                        statusSpan.textContent = "SALAH ✗";
+                        statusSpan.className = "font-bold text-rose-400";
+                        explainBox.className = "p-3 rounded-xl bg-rose-950/40 border border-rose-500/40 text-xs leading-relaxed space-y-1";
+                    }
+                }
+            });
+
+            const totalScore = Math.round((correctCount / quizData.length) * 100);
+            document.getElementById('quiz-score-display').textContent = `${totalScore} / 100`;
+            triggerMathRender();
+        }
+
+        // Reset Quiz
+        function resetQuiz() {
+            quizData.forEach(q => {
+                const selected = document.querySelectorAll(`input[name="quiz-q-${q.id}"]`);
+                selected.forEach(r => r.checked = false);
+            });
+            document.getElementById('quiz-score-display').textContent = "0 / 100";
+            renderQuiz();
+        }
+
+        // Global Reset Visual
+        function resetAllVisuals() {
+            document.getElementById('slider-x').value = 2;
+            document.getElementById('slider-a').value = 2;
+            document.getElementById('toggle-tangent').checked = true;
+            document.getElementById('toggle-inverse').checked = false;
+            document.getElementById('toggle-grid').checked = true;
+            resetCanvasZoom();
+        }
+    </script>
+</body>
+</html>
